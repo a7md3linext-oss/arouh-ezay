@@ -10,156 +10,291 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#faf6ec; --card:#ffffff; --ink:#1d2b26; --muted:#71807a; --line:#e9e1cf;
-  --teal:#0e6b5c; --teal-dark:#0a4f43; --coral:#e95d3c; --accent:#f2a541;
-  --shadow:0 2px 0 #e3d9c2, 0 6px 14px rgba(60,45,10,.08);
-  --shadow-press:0 1px 0 #e3d9c2, 0 2px 6px rgba(60,45,10,.10);
+  --bg:#f7f4ec; --surface:#ffffff; --surface-2:#f1ede1; --ink:#17251f; --muted:#64736a;
+  --line:#e4ddcb; --brand:#0c5f50; --brand-ink:#ffffff; --accent:#d94f2b; --amber:#b97a14;
+  --tint:#e3efe9; --tint-2:#fbe9e2;
+  --shadow:0 1px 2px rgba(23,37,31,.05),0 8px 24px rgba(23,37,31,.06);
 }
 html.dark{
-  --bg:#101613; --card:#1a211d; --ink:#eef3f0; --muted:#9db0a6; --line:#2b362f;
-  --shadow:0 2px 0 #0a0d0b, 0 6px 14px rgba(0,0,0,.35);
-  --shadow-press:0 1px 0 #0a0d0b, 0 2px 6px rgba(0,0,0,.4);
+  --bg:#0e1512; --surface:#16201b; --surface-2:#1c2922; --ink:#edf3ef; --muted:#9db0a4;
+  --line:#27362d; --brand:#159a7c; --accent:#f0704a; --tint:#14332a; --tint-2:#3a2119;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 14px}
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 0 4px}
-.logo{font-family:"Plus Jakarta Sans",Cairo,sans-serif;font-size:1.9rem;font-weight:800;letter-spacing:-.5px;color:var(--teal);text-decoration:none;line-height:1}
-.logo b{color:var(--coral)}
-.top-actions{display:flex;gap:8px;align-items:center}
-.chip-link{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--coral);border-radius:12px;
-  padding:7px 14px;font-weight:800;font-size:.9rem;color:var(--ink);text-decoration:none;box-shadow:var(--shadow)}
-.chip-link:active{transform:translateY(2px);box-shadow:var(--shadow-press)}
-.icon-btn{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:12px;
-  width:40px;height:40px;font-size:1.05rem;cursor:pointer;box-shadow:var(--shadow);color:var(--ink)}
-.icon-btn:active{transform:translateY(2px);box-shadow:var(--shadow-press)}
-.banner{text-align:center;padding:6px 0 10px}
-.banner h1{margin:0;font-size:1.85rem;font-weight:900;line-height:1.25}
-.banner h1 .z{color:var(--coral)}
-.banner p{margin:2px 0 0;color:var(--muted);font-weight:700;font-size:.92rem}
-.searchbox{display:flex;gap:8px}
-.searchbox input{flex:1;padding:13px 16px;border:1px solid var(--line);border-top:3px solid var(--teal);
-  border-radius:14px;font-size:1.02rem;font-family:inherit;background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
-.searchbox input:focus{outline:2px solid var(--teal);outline-offset:1px}
-.filters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
-.filters select{width:100%;padding:11px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card);
-  color:var(--ink);font-family:inherit;font-weight:800;font-size:.95rem;box-shadow:var(--shadow);cursor:pointer}
-.filters select:nth-child(1){border-top:3px solid var(--teal)}
-.filters select:nth-child(2){border-top:3px solid var(--coral)}
-.filters select:nth-child(3){border-top:3px solid var(--accent)}
-.quick{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
-.quick::-webkit-scrollbar{display:none}
-.qbtn{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--coral);
-  border-radius:999px;padding:9px 18px;font-family:inherit;font-weight:800;font-size:.95rem;color:var(--ink);
-  cursor:pointer;box-shadow:var(--shadow)}
-.qbtn:nth-child(even){border-top-color:var(--teal)}
-.qbtn:active{transform:translateY(2px);box-shadow:var(--shadow-press)}
-.qbtn.active{background:var(--teal);border-color:var(--teal);color:#fff}
-.tools-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 2px 12px}
-.count{color:var(--muted);font-size:.9rem;font-weight:700}
-.toggle{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
-  border-top:3px solid var(--teal);border-radius:999px;padding:7px 14px;font-family:inherit;font-weight:800;
-  font-size:.88rem;color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
-.toggle .dot{width:10px;height:10px;border-radius:50%;background:#c9cfc9}
-.toggle.on .dot{background:#1faa6b}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:14px;padding-bottom:8px}
-.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:18px;
-  padding:16px;display:flex;flex-direction:column;gap:7px;box-shadow:var(--shadow);cursor:pointer}
-.card:nth-child(even){border-top-color:var(--coral)}
-.card h3{margin:0;font-size:1.08rem;font-weight:800;line-height:1.5}
-.cat{color:var(--teal);font-weight:800;font-size:.87rem}
-html.dark .cat{color:#3ec9a7}
-.meta{color:var(--muted);font-size:.92rem;line-height:1.65}
-.card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:9px}
-.btn{display:inline-block;text-decoration:none;padding:8px 14px;border-radius:11px;font-size:.9rem;font-weight:800;
-  border:1px solid var(--line);border-top:3px solid var(--teal);color:var(--ink);background:var(--card);box-shadow:var(--shadow)}
-.btn:active{transform:translateY(2px);box-shadow:var(--shadow-press)}
-.btn.call{background:var(--teal);border-color:var(--teal);color:#fff}
-.btn.wa{border-top-color:#1faa6b}
-.btn.dir{border-top-color:var(--coral)}
-.more{display:block;margin:20px auto;padding:13px 38px;border:1px solid var(--line);border-top:4px solid var(--coral);
-  border-radius:14px;background:var(--card);color:var(--ink);font-family:inherit;font-size:1.05rem;font-weight:900;
-  cursor:pointer;box-shadow:var(--shadow)}
-.more:active{transform:translateY(2px);box-shadow:var(--shadow-press)}
-section.block{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);
-  border-radius:18px;padding:20px;margin:26px 0;box-shadow:var(--shadow)}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+select{appearance:none;-webkit-appearance:none}
+.no-scrollbar{scrollbar-width:none}
+.no-scrollbar::-webkit-scrollbar{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise .35s ease-out both}
+
+/* Navbar */
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-mark{width:40px;height:40px;border-radius:12px;background:var(--brand);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:1.15rem}
+.brand-name{font-family:"Plus Jakarta Sans",Cairo,sans-serif;font-size:1.55rem;font-weight:800;line-height:1;color:var(--ink)}
+.brand-name b{color:var(--accent)}
+.brand-tag{font-size:.72rem;font-weight:700;color:var(--muted)}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.nav-btn{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:9px 15px;font-weight:800;font-size:.88rem;color:var(--ink);text-decoration:none}
+.nav-btn.solid{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.nav-btn:active{transform:scale(.97)}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);font-size:1.05rem;display:flex;align-items:center;justify-content:center}
+
+/* Hero + search */
+.hero{padding:26px 0 6px;text-align:center}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;background:var(--tint);color:var(--brand);
+  border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:.8rem;font-weight:800}
+html.dark .hero .kicker{color:#5fd3b3}
+.hero .kicker i{width:8px;height:8px;border-radius:50%;background:#1faa6b;display:block}
+.hero h1{margin:12px 0 4px;font-size:clamp(1.7rem,4.5vw,2.5rem);font-weight:900;line-height:1.3}
+.hero h1 .z{color:var(--accent)}
+.hero p{margin:0;color:var(--muted);font-weight:600;font-size:.98rem}
+.search-card{max-width:880px;margin:20px auto 0;background:var(--surface);border:1px solid var(--line);
+  border-radius:22px;padding:18px;box-shadow:var(--shadow);text-align:right}
+.search-row{display:flex;gap:10px}
+.search-field{flex:1;display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);
+  border-radius:14px;padding:0 14px}
+.search-field:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--tint)}
+.search-field input{flex:1;border:0;background:transparent;padding:14px 0;font-family:inherit;
+  font-size:1rem;color:var(--ink);outline:none}
+.clear-btn{border:0;background:transparent;color:var(--muted);font-size:1rem;padding:4px;display:none}
+.search-go{background:var(--brand);color:var(--brand-ink);border:0;border-radius:14px;padding:0 30px;
+  font-weight:900;font-size:1rem}
+.search-go:active{transform:scale(.97)}
+.selects{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.sel label{display:block;font-size:.74rem;font-weight:800;color:var(--muted);margin:0 4px 5px}
+.sel-box{position:relative;display:flex;align-items:center;gap:8px;background:var(--bg);
+  border:1px solid var(--line);border-radius:14px;padding:0 12px}
+.sel-box:hover{border-color:var(--brand)}
+.sel-box select{flex:1;border:0;background:transparent;padding:12px 0;font-family:inherit;
+  font-weight:800;font-size:.94rem;color:var(--ink);outline:none;cursor:pointer;min-width:0}
+.sel-box .chev{color:var(--muted);font-size:.75rem;pointer-events:none}
+
+/* Quick pills + sub filters */
+.pills{display:flex;gap:7px;overflow-x:auto;padding:16px 2px 2px;justify-content:flex-start}
+@media(min-width:640px){.pills{justify-content:center}}
+.pill{flex:0 0 auto;background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:6px 15px;font-weight:800;font-size:.86rem;color:var(--ink)}
+.pill.active{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.subchips{display:none;gap:6px;overflow-x:auto;padding:9px 2px 0}
+@media(min-width:640px){.subchips{justify-content:center}}
+.subchips.show{display:flex}
+.schip{flex:0 0 auto;background:transparent;border:1px solid var(--line);border-radius:999px;
+  padding:4px 12px;font-weight:700;font-size:.8rem;color:var(--muted)}
+.schip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Results */
+.results-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  margin:26px 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.results-head h2{margin:0;font-size:1.35rem;font-weight:900}
+.results-head .sub{color:var(--muted);font-size:.88rem;font-weight:600;margin-top:2px}
+.tools{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.toggle{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:8px 13px;font-weight:800;font-size:.86rem;color:var(--ink)}
+.toggle .track{width:34px;height:19px;border-radius:999px;background:#c8cfc9;position:relative;transition:background .2s;flex:0 0 auto}
+.toggle .knob{position:absolute;top:2.5px;inset-inline-start:3px;width:14px;height:14px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.toggle.on{border-color:#1faa6b}
+.toggle.on .track{background:#1faa6b}
+.toggle.on .knob{transform:translateX(-15px)}
+.sort-box{display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:8px 13px;font-size:.86rem}
+.sort-box span{color:var(--muted);font-weight:700}
+.sort-box select{border:0;background:transparent;font-family:inherit;font-weight:800;color:var(--ink);outline:none;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding-bottom:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;
+  display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
+.card:hover{border-color:var(--brand);box-shadow:var(--shadow);transform:translateY(-2px)}
+.card-top{display:flex;align-items:flex-start;gap:12px}
+.tile{width:48px;height:48px;flex:0 0 auto;border-radius:14px;background:var(--tint);
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.card:nth-child(even) .tile{background:var(--tint-2)}
+.cat-chip{display:inline-block;background:var(--tint);color:var(--brand);border-radius:999px;
+  padding:2px 10px;font-size:.74rem;font-weight:800;margin-bottom:4px}
+html.dark .cat-chip{color:#5fd3b3}
+.card h3{margin:0;font-size:1.06rem;font-weight:800;line-height:1.5}
+.badges{display:flex;flex-wrap:wrap;gap:7px}
+.badge{display:inline-flex;align-items:center;gap:5px;background:var(--surface-2);border-radius:9px;
+  padding:4px 10px;font-size:.79rem;font-weight:700;color:var(--ink)}
+.badge.offer{background:var(--tint);color:var(--brand)}
+html.dark .badge.offer{color:#5fd3b3}
+.desc{color:var(--muted);font-size:.9rem;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden}
+.card-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.hours{color:var(--muted);font-size:.84rem;font-weight:600;margin-bottom:11px}
+.actions{display:flex;gap:8px}
+.btn{flex:1;text-align:center;text-decoration:none;border-radius:12px;padding:10px 8px;
+  font-weight:800;font-size:.9rem;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.call{background:var(--tint);border-color:transparent;color:var(--brand)}
+html.dark .btn.call{color:#5fd3b3}
+.more{display:block;margin:22px auto;padding:13px 42px;border:1px solid var(--line);border-radius:14px;
+  background:var(--surface);color:var(--ink);font-size:1.02rem;font-weight:900;box-shadow:var(--shadow)}
+.empty{text-align:center;padding:52px 18px;background:var(--surface);border:1px solid var(--line);border-radius:22px}
+.empty .ic{width:64px;height:64px;margin:0 auto 14px;border-radius:18px;background:var(--tint);
+  display:flex;align-items:center;justify-content:center;font-size:1.8rem}
+.empty h3{margin:0 0 6px;font-size:1.15rem;font-weight:900}
+.empty p{color:var(--muted);margin:0 auto 18px;max-width:420px;line-height:1.8}
+.spin{text-align:center;color:var(--muted);padding:26px;font-weight:800}
+
+/* Sections below results */
+section.block{background:var(--surface);border:1px solid var(--line);border-radius:22px;
+  padding:22px;margin:28px 0;box-shadow:var(--shadow)}
 section.block h2{margin:0 0 8px;font-size:1.35rem;font-weight:900}
-.badge{display:inline-block;background:#fff3df;color:#8a5a12;border:1px solid #f2d5a0;border-radius:999px;
-  padding:4px 12px;font-size:.85rem;font-weight:800;margin-bottom:10px}
-html.dark .badge{background:#3a2c12;color:#f2c879;border-color:#5c4718}
+.tag{display:inline-block;background:var(--tint-2);color:var(--accent);border-radius:999px;
+  padding:3px 12px;font-size:.82rem;font-weight:800;margin-bottom:10px}
+.meta{color:var(--muted);line-height:1.85;font-size:.94rem}
 .offer{border:1px dashed var(--accent);border-radius:14px;padding:14px;margin:10px 0}
-.disc{color:#b3540a;font-weight:900}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
-form label{font-size:.9rem;font-weight:800;display:flex;flex-direction:column;gap:6px}
-form input,form select,form textarea{padding:11px;border:1px solid var(--line);border-radius:11px;
+.disc{color:var(--accent);font-weight:900}
+form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+form.add label{font-size:.9rem;font-weight:800;display:flex;flex-direction:column;gap:6px}
+form.add input,form.add select,form.add textarea{padding:11px;border:1px solid var(--line);border-radius:11px;
   font-size:1rem;font-family:inherit;background:var(--bg);color:var(--ink)}
-form .full{grid-column:1/-1}
-form button{grid-column:1/-1;padding:14px;border:1px solid var(--teal);border-top:4px solid var(--coral);
-  border-radius:13px;background:var(--teal);color:#fff;font-family:inherit;font-size:1.05rem;font-weight:900;
-  cursor:pointer;box-shadow:var(--shadow)}
-.ok{background:#e7f5ef;border:1px solid #bfe3d4;color:var(--teal-dark);border-radius:12px;padding:12px;margin-top:12px;display:none;font-weight:700}
-html.dark .ok{background:#12352b;color:#a7e8cf;border-color:#1d5c47}
-footer{text-align:center;color:var(--muted);padding:24px 16px 42px;font-size:.92rem;line-height:1.9}
-.empty{text-align:center;color:var(--muted);padding:34px 10px;font-size:1.02rem;font-weight:700}
-.spin{text-align:center;color:var(--muted);padding:24px;font-weight:800}
+form.add .full{grid-column:1/-1}
+form.add button{grid-column:1/-1;padding:14px;border:0;border-radius:13px;background:var(--brand);
+  color:var(--brand-ink);font-size:1.05rem;font-weight:900}
+.ok{background:var(--tint);border:1px solid var(--line);color:var(--brand);border-radius:12px;
+  padding:12px;margin-top:12px;display:none;font-weight:800}
+html.dark .ok{color:#5fd3b3}
+footer{border-top:1px solid var(--line);background:var(--surface);padding:30px 16px 40px;text-align:center;margin-top:34px}
+footer .fname{font-family:"Plus Jakarta Sans",Cairo,sans-serif;font-size:1.4rem;font-weight:800}
+footer .fname b{color:var(--accent)}
+footer p{color:var(--muted);font-size:.9rem;line-height:1.9;margin:6px 0 0}
+
+/* Modal + toast */
 .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:14px;
-  background:rgba(10,18,15,.62);backdrop-filter:blur(3px)}
+  background:rgba(10,18,15,.62);backdrop-filter:blur(3px);overflow-y:auto}
 .modal.open{display:flex}
-.modal-box{background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;
-  border-radius:22px;border:1px solid var(--line);border-top:5px solid var(--coral);padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
-.modal-box h3{margin:0 0 4px;font-size:1.35rem;font-weight:900;line-height:1.45}
-.modal-close{float:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;width:36px;height:36px;
-  font-size:1rem;cursor:pointer;color:var(--ink)}
-.modal-box .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-@media (max-width:560px){.filters{grid-template-columns:1fr 1fr 1fr}.banner h1{font-size:1.55rem}.logo{font-size:1.6rem}}
+.modal-box{background:var(--surface);color:var(--ink);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;
+  border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.modal-head{background:var(--brand);color:#fff;padding:22px;position:relative}
+.modal-close{position:absolute;top:16px;inset-inline-end:16px;width:36px;height:36px;border:0;border-radius:50%;
+  background:rgba(255,255,255,.16);color:#fff;font-size:1rem}
+.modal-head .tile{background:rgba(255,255,255,.16)}
+.modal-head h3{margin:10px 0 2px;font-size:1.35rem;font-weight:900;line-height:1.45}
+.modal-head .mcat{font-weight:700;opacity:.88;font-size:.9rem}
+.modal-body{padding:20px 22px 22px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;
+  background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}
+.info-grid .k{color:var(--muted);font-size:.78rem;font-weight:700;display:block;margin-bottom:3px}
+.info-grid .v{font-weight:800;font-size:.94rem}
+.modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:60;display:none;align-items:center;
+  gap:10px;background:var(--ink);color:var(--bg);font-weight:800;font-size:.9rem;border-radius:14px;
+  padding:12px 20px;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.toast.show{display:flex}
+.toast i{width:9px;height:9px;border-radius:50%;background:#2fd08c;display:block}
+@media(max-width:640px){
+  .selects{grid-template-columns:1fr}
+  .search-row{flex-direction:column}
+  .search-go{padding:13px}
+  .brand-tag{display:none}
+  .nav-btn span.lbl{display:none}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="topbar" dir="ltr">
-    <a class="logo" href="#" id="logoHome">yalla<b>.</b></a>
-    <div class="top-actions" dir="rtl">
-      <a class="chip-link" href="#offersBlock">العروض</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#" id="logoHome">
+      <span class="brand-mark">⚡</span>
+      <span>
+        <span class="brand-name">yalla<b>.</b></span><br>
+        <span class="brand-tag">اسأل زوزو، دليلك</span>
+      </span>
+    </a>
+    <div class="nav-actions">
       <button class="icon-btn" id="themeBtn" type="button" aria-label="الوضع الليلي">🌙</button>
+      <a class="nav-btn" href="#offersBlock">🎁 <span class="lbl">العروض</span></a>
+      <a class="nav-btn solid" href="#addBlock">＋ <span class="lbl">أضف محلك</span></a>
     </div>
   </div>
+</header>
 
-  <div class="banner">
-    <h1>اسأل <span class="z">زوزو</span></h1>
-    <p>أروح إزاي؟ زوزو دليلك</p>
+<div class="wrap">
+  <div class="hero">
+    <span class="kicker"><i></i>ابحث بالمدينة والمنطقة ووصل في ثواني</span>
+    <h1>اسأل <span class="z">زوزو</span> عن أي مكان في <span id="heroCity">طنطا</span></h1>
+    <p>أروح إزاي؟ زوزو دليلك — مطاعم وكافيهات وعيادات وخدمات، ببيانات حقيقية.</p>
+
+    <div class="search-card">
+      <div class="search-row">
+        <div class="search-field">
+          <span>🔎</span>
+          <input type="search" id="q" placeholder="بتدوّر على إيه؟ مطعم، كافيه، عيادة، صيدلية…">
+          <button class="clear-btn" id="clearQ" type="button" aria-label="مسح">✕</button>
+        </div>
+        <button class="search-go" id="searchGo" type="button">ابحث الآن</button>
+      </div>
+      <div class="selects">
+        <div class="sel">
+          <label for="citySel">المدينة</label>
+          <div class="sel-box"><span>🏙️</span><select id="citySel"></select><span class="chev">▾</span></div>
+        </div>
+        <div class="sel">
+          <label for="areaSel">المنطقة أو الشارع</label>
+          <div class="sel-box"><span>📍</span><select id="areaSel"><option value="">كل المناطق</option></select><span class="chev">▾</span></div>
+        </div>
+        <div class="sel">
+          <label for="catSel">نوع النشاط</label>
+          <div class="sel-box"><span>🏷️</span><select id="catSel"><option value="">كل الأنواع</option></select><span class="chev">▾</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pills no-scrollbar" id="quick">
+      <button type="button" class="pill" data-quick="restaurants">🍽️ مطاعم</button>
+      <button type="button" class="pill" data-quick="cafes">☕ كافيهات</button>
+      <button type="button" class="pill" data-quick="outings">🎡 خروجات</button>
+      <button type="button" class="pill" data-quick="beauty">✂️ تجميل</button>
+    </div>
+    <div class="subchips no-scrollbar" id="subchips"></div>
   </div>
 
-  <div class="searchbox">
-    <input type="search" id="q" placeholder="بتدوّر على إيه؟ مطعم، كافيه، عيادة، صيدلية…">
-  </div>
-
-  <div class="filters">
-    <select id="citySel" aria-label="المدينة"></select>
-    <select id="areaSel" aria-label="المنطقة أو الشارع"><option value="">كل المناطق</option></select>
-    <select id="catSel" aria-label="النوع"><option value="">كل الأنواع</option></select>
-  </div>
-
-  <div class="quick" id="quick">
-    <button type="button" class="qbtn active" data-quick="all">الكل</button>
-    <button type="button" class="qbtn" data-quick="restaurants">🍽️ مطاعم</button>
-    <button type="button" class="qbtn" data-quick="cafes">☕ كافيهات</button>
-    <button type="button" class="qbtn" data-quick="outings">🎡 خروجات</button>
-    <button type="button" class="qbtn" data-quick="beauty">✂️ تجميل</button>
-    <button type="button" class="qbtn" data-quick="clinics">🩺 عيادات</button>
-    <button type="button" class="qbtn" data-quick="hospitals">🏥 مستشفيات</button>
-  </div>
-
-  <div class="tools-row">
-    <div class="count" id="count"></div>
-    <button type="button" class="toggle" id="phoneToggle"><span class="dot"></span>برقم تليفون مباشر</button>
+  <div class="results-head" id="resultsHead">
+    <div>
+      <h2 id="resultsTitle">الأنشطة المتاحة في طنطا</h2>
+      <div class="sub" id="count"></div>
+    </div>
+    <div class="tools">
+      <button type="button" class="toggle" id="phoneToggle" aria-pressed="false">
+        <span class="track"><span class="knob"></span></span>برقم تليفون مباشر
+      </button>
+      <div class="sort-box">
+        <span>ترتيب:</span>
+        <select id="sortSel">
+          <option value="name">الأبجدي</option>
+          <option value="phone">برقم تليفون أولاً</option>
+          <option value="recent">الأحدث تحققاً</option>
+        </select>
+      </div>
+    </div>
   </div>
 
   <div class="grid" id="grid"></div>
   <div class="spin" id="spin" hidden>اسأل زوزو… بنجهّز الأنشطة</div>
+  <div class="empty" id="empty" hidden>
+    <div class="ic">🔍</div>
+    <h3>لا توجد نتائج مطابقة لبحثك</h3>
+    <p>جرّب «كل المناطق» أو «كل الأنواع» أو امسح نص البحث لعرض جميع الأنشطة المتاحة.</p>
+    <button class="btn main" id="resetBtn" type="button" style="flex:none;padding:11px 28px">إعادة ضبط الفلاتر</button>
+  </div>
   <button class="more" id="more" hidden>عرض المزيد</button>
 
   <section class="block" id="offersBlock">
-    <span class="badge">زوزو دليلي</span>
+    <span class="tag">زوزو دليلي</span>
     <h2>العروض</h2>
     <div id="offers"><p class="meta">أول العروض قريباً — تابعنا.</p></div>
     <p class="meta">عرضنا حقيقي ومضمون: أي محل ينشر خصم وهمي أو ما يلتزمش بعرضه،
@@ -167,11 +302,11 @@ footer{text-align:center;color:var(--muted);padding:24px 16px 42px;font-size:.92
   </section>
 
   <section class="block" id="addBlock">
-    <span class="badge">إلحق الفرصة</span>
+    <span class="tag">إلحق الفرصة</span>
     <h2>أضف محلك</h2>
     <p class="meta">أول 3 شهور مجاناً: اشترك بعرض حقيقي (خصم 10% أو توصيل مجاني) بدل ما تدفع.
     املأ البيانات وهنراجعها وننشر محلك.</p>
-    <form id="addForm">
+    <form class="add" id="addForm">
       <label>اسم المحل *<input name="business_name" required></label>
       <label>المدينة<select name="city" id="formCity"></select></label>
       <label>القسم<input name="main_category" placeholder="مطاعم / مقاهي / صحة…"></label>
@@ -189,76 +324,104 @@ footer{text-align:center;color:var(--muted);padding:24px 16px 42px;font-size:.92
 </div>
 
 <footer>
-  yalla — اسأل زوزو، دليلك<br>
-  البيانات من مصادر علنية (خرائط وصفحات الأنشطة) وتُحدَّث باستمرار.
+  <div class="fname">yalla<b>.</b></div>
+  <p>اسأل زوزو، دليلك — منصتك لاكتشاف أفضل المطاعم والعيادات والخدمات في مدينتك.<br>
+  البيانات من مصادر علنية (خرائط وصفحات الأنشطة) وتُحدَّث باستمرار.</p>
 </footer>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
-  <div class="modal-box">
-    <button class="modal-close" id="modalClose" type="button" aria-label="إغلاق">✕</button>
-    <h3 id="mName"></h3>
-    <div class="cat" id="mCat"></div>
-    <div id="mBody"></div>
-    <div class="row" id="mActions"></div>
+  <div class="modal-box rise">
+    <div class="modal-head">
+      <button class="modal-close" id="modalClose" type="button" aria-label="إغلاق">✕</button>
+      <div class="tile" id="mIcon">📍</div>
+      <h3 id="mName"></h3>
+      <div class="mcat" id="mCat"></div>
+    </div>
+    <div class="modal-body">
+      <p class="meta" id="mDesc"></p>
+      <div class="info-grid" id="mInfo"></div>
+      <div class="modal-actions" id="mActions"></div>
+    </div>
   </div>
 </div>
+
+<div class="toast" id="toast"><i></i><span id="toastMsg"></span></div>
 
 <script>
 const SUPABASE_URL = "https://uaphqlpwkveybzwhboib.supabase.co";
 const ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVhcGhxbHB3a3ZleWJ6d2hib2liIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwNzQ5NDYsImV4cCI6MjExMjY1MDk0Nn0.bu4qENU4Hsepr0ApwwLLR4wogs2HK5soe--cm8hZ9-M";
 const CITIES = ["طنطا","المنصورة","كفر الشيخ","المحلة الكبرى","بورسعيد","مرسى مطروح","جمصة","رأس البر","الإسكندرية"];
 const PAGE = 24;
-const QUICK = {
-  all:        () => "",
-  restaurants:() => "&main_category=eq." + encodeURIComponent("مطاعم"),
-  cafes:      () => "&main_category=eq." + encodeURIComponent("مقاهي"),
-  outings:    () => "&main_category=eq." + encodeURIComponent("ترفيه"),
-  beauty:     () => "&main_category=eq." + encodeURIComponent("تجميل"),
-  clinics:    () => "&main_category=eq." + encodeURIComponent("صحة") + "&sub_category=ilike." + encodeURIComponent("*عياد*"),
-  hospitals:  () => "&main_category=eq." + encodeURIComponent("صحة") + "&sub_category=ilike." + encodeURIComponent("*مستشف*")
-};
-let city = CITIES[0], quick = "all", phoneOnly = false, offset = 0, total = 0, loading = false;
-let currentRows = [];
+const QUICK = { restaurants:"مطاعم", cafes:"مقاهي", outings:"ترفيه", beauty:"تجميل" };
+const ICONS = { "مطاعم":"🍽️","مقاهي":"☕","صحة":"🩺","تجميل":"✂️","ترفيه":"🎡","ملابس":"👕",
+  "تسوق":"🛍️","حلويات":"🍰","فنادق":"🏨","تعليم وتدريب":"🎓","سيارات":"🚗","رياضة":"🏋️",
+  "أثاث ومفروشات":"🛋️","خدمات":"🛠️","مكتبات":"📚","سوبر ماركت":"🛒" };
+let city = CITIES[0], quick = "", sub = "", phoneOnly = false, sortBy = "name";
+let offset = 0, total = 0, loading = false, currentRows = [];
 
 const $ = id => document.getElementById(id);
 const headers = { apikey: ANON_KEY, Authorization: "Bearer " + ANON_KEY };
 const esc = s => (s ?? "").toString().replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const cleanPhone = p => (p || "").replace(/[^\d+]/g, "");
 const isMobile = p => /^01\d{9}$/.test(cleanPhone(p));
+const icon = b => ICONS[b.main_category] || "📍";
 
-function actionButtons(b){
-  const btns = [];
+function toast(msg){
+  $("toastMsg").textContent = msg;
+  $("toast").classList.add("show");
+  setTimeout(() => $("toast").classList.remove("show"), 3200);
+}
+
+function actionButtons(b, mainLabel){
+  const btns = [`<button type="button" class="btn main" data-details>التفاصيل</button>`];
   if (b.phone) btns.push(`<a class="btn call" href="tel:${esc(cleanPhone(b.phone))}" onclick="event.stopPropagation()">📞 اتصال</a>`);
-  if (isMobile(b.phone)) btns.push(`<a class="btn wa" href="https://wa.me/2${esc(cleanPhone(b.phone))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">واتساب</a>`);
+  if (isMobile(b.phone)) btns.push(`<a class="btn" href="https://wa.me/2${esc(cleanPhone(b.phone))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">واتساب</a>`);
   const q = encodeURIComponent([b.business_name, b.area, b.city].filter(Boolean).join(" "));
-  btns.push(`<a class="btn dir" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener" onclick="event.stopPropagation()">الاتجاهات</a>`);
+  btns.push(`<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener" onclick="event.stopPropagation()">الاتجاهات</a>`);
   return btns.join("");
 }
 
 function card(b, i){
-  const meta = [b.area, b.address].filter(Boolean).join(" — ");
-  return `<article class="card" data-idx="${i}">
-    <h3>${esc(b.business_name)}</h3>
-    <div class="cat">${esc([b.main_category, b.sub_category].filter(Boolean).join(" • "))}</div>
-    ${meta ? `<div class="meta">📍 ${esc(meta)}</div>` : ""}
-    ${b.working_hours ? `<div class="meta">🕐 ${esc(b.working_hours)}</div>` : ""}
-    <div class="row">${actionButtons(b)}</div>
+  const areaLabel = (b.area || "").replace(new RegExp("^" + b.city + "\\s*—\\s*"), "").trim();
+  return `<article class="card rise" data-idx="${i}">
+    <div class="card-top">
+      <div class="tile">${icon(b)}</div>
+      <div>
+        <span class="cat-chip">${esc([b.main_category, b.sub_category].filter(Boolean).join(" • "))}</span>
+        <h3>${esc(b.business_name)}</h3>
+      </div>
+    </div>
+    <div class="badges">
+      ${areaLabel ? `<span class="badge">📍 ${esc(b.city)} • ${esc(areaLabel)}</span>` : `<span class="badge">📍 ${esc(b.city)}</span>`}
+      ${b.phone ? `<span class="badge offer">📞 رقم مباشر</span>` : ""}
+    </div>
+    ${b.description ? `<div class="desc">${esc(b.description)}</div>` : ""}
+    <div class="card-foot">
+      ${b.working_hours ? `<div class="hours">⏰ ${esc(b.working_hours)}</div>` : ""}
+      <div class="actions">${actionButtons(b)}</div>
+    </div>
   </article>`;
 }
 
 function openModal(b){
+  $("mIcon").textContent = icon(b);
   $("mName").textContent = b.business_name;
   $("mCat").textContent = [b.main_category, b.sub_category].filter(Boolean).join(" • ");
-  const lines = [];
-  const meta = [b.area, b.address].filter(Boolean).join(" — ");
-  if (meta) lines.push(`<p class="meta">📍 ${esc(meta)} — ${esc(b.city)}</p>`);
-  if (b.working_hours) lines.push(`<p class="meta">🕐 ${esc(b.working_hours)}</p>`);
-  if (b.phone) lines.push(`<p class="meta">📞 ${esc(b.phone)}</p>`);
-  if (b.description) lines.push(`<p class="meta">${esc(b.description)}</p>`);
-  if (b.website) lines.push(`<p class="meta"><a href="${esc(b.website)}" target="_blank" rel="noopener">الموقع الإلكتروني</a></p>`);
-  if (b.social_links) lines.push(`<p class="meta"><a href="${esc(b.social_links.split(/\s+/)[0])}" target="_blank" rel="noopener">فيسبوك / سوشيال</a></p>`);
-  $("mBody").innerHTML = lines.join("");
-  $("mActions").innerHTML = actionButtons(b);
+  $("mDesc").textContent = b.description || "";
+  const areaLabel = (b.area || "").replace(new RegExp("^" + b.city + "\\s*—\\s*"), "").trim();
+  const info = [];
+  info.push(`<div><span class="k">📍 المكان</span><span class="v">${esc([b.city, areaLabel, b.address].filter(Boolean).join(" — "))}</span></div>`);
+  if (b.working_hours) info.push(`<div><span class="k">⏰ مواعيد العمل</span><span class="v">${esc(b.working_hours)}</span></div>`);
+  info.push(`<div><span class="k">📞 التليفون</span><span class="v">${b.phone ? esc(b.phone) : "غير منشور"}</span></div>`);
+  if (b.website) info.push(`<div><span class="k">🌐 الموقع</span><span class="v"><a href="${esc(b.website)}" target="_blank" rel="noopener">زيارة الموقع</a></span></div>`);
+  if (b.social_links) info.push(`<div><span class="k">📱 سوشيال</span><span class="v"><a href="${esc(b.social_links.split(/\s+/)[0])}" target="_blank" rel="noopener">الصفحة الرسمية</a></span></div>`);
+  $("mInfo").innerHTML = info.join("");
+  const q = encodeURIComponent([b.business_name, b.area, b.city].filter(Boolean).join(" "));
+  const acts = [];
+  if (b.phone) acts.push(`<a class="btn main" href="tel:${esc(cleanPhone(b.phone))}">📞 اتصال مباشر</a>`);
+  if (isMobile(b.phone)) acts.push(`<a class="btn call" href="https://wa.me/2${esc(cleanPhone(b.phone))}" target="_blank" rel="noopener">واتساب</a>`);
+  acts.push(`<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">الاتجاهات على الخريطة</a>`);
+  $("mActions").innerHTML = acts.join("");
   $("modal").classList.add("open");
 }
 $("modalClose").onclick = () => $("modal").classList.remove("open");
@@ -269,8 +432,7 @@ async function loadAreas(){
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/city_areas?city=eq.${encodeURIComponent(city)}&order=n.desc&limit=200`, {headers});
     const rows = r.ok ? await r.json() : [];
-    const seen = new Set();
-    const opts = [];
+    const seen = new Set(), opts = [];
     for (const x of rows) {
       const label = x.area.replace(new RegExp("^" + city + "\\s*—\\s*"), "").trim();
       if (!label || label === city || seen.has(x.area)) continue;
@@ -278,7 +440,7 @@ async function loadAreas(){
       opts.push(`<option value="${esc(x.area)}">${esc(label)}</option>`);
     }
     $("areaSel").innerHTML = `<option value="">كل المناطق</option>` + opts.join("");
-  } catch(e) { /* keep all-areas only */ }
+  } catch(e) {}
 }
 
 async function loadCategories(){
@@ -287,17 +449,37 @@ async function loadCategories(){
     const rows = r.ok ? await r.json() : [];
     $("catSel").innerHTML = `<option value="">كل الأنواع</option>` +
       rows.map(x => `<option value="${esc(x.main_category)}">${esc(x.main_category)}</option>`).join("");
-  } catch(e) { /* keep */ }
+  } catch(e) {}
+}
+
+function activeCategory(){ return $("catSel").value || (quick ? QUICK[quick] : ""); }
+
+async function loadSubs(){
+  const cat = activeCategory(), box = $("subchips");
+  sub = "";
+  if (!cat) { box.classList.remove("show"); box.innerHTML = ""; return; }
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/city_subcategories?city=eq.${encodeURIComponent(city)}&main_category=eq.${encodeURIComponent(cat)}&order=n.desc&limit=14`, {headers});
+    const rows = r.ok ? await r.json() : [];
+    const subs = rows.map(x => x.sub_category).filter(s => s && s !== cat);
+    if (subs.length < 2) { box.classList.remove("show"); box.innerHTML = ""; return; }
+    box.innerHTML = `<button type="button" class="schip active" data-sub="">الكل</button>` +
+      subs.map(s => `<button type="button" class="schip" data-sub="${esc(s)}">${esc(s)}</button>`).join("");
+    box.classList.add("show");
+  } catch(e) { box.classList.remove("show"); box.innerHTML = ""; }
 }
 
 async function load(resetList){
   if (loading) return; loading = true;
-  $("spin").hidden = false; $("more").hidden = true;
-  const q = $("q").value.trim(), area = $("areaSel").value, cat = $("catSel").value;
-  let url = `${SUPABASE_URL}/rest/v1/businesses?select=*&city=eq.${encodeURIComponent(city)}&order=business_name.asc&limit=${PAGE}&offset=${offset}`;
+  $("spin").hidden = false; $("more").hidden = true; $("empty").hidden = true;
+  const q = $("q").value.trim(), area = $("areaSel").value, cat = activeCategory();
+  const order = sortBy === "phone" ? "phone.desc.nullslast,business_name.asc"
+    : sortBy === "recent" ? "verification_date.desc.nullslast,business_name.asc"
+    : "business_name.asc";
+  let url = `${SUPABASE_URL}/rest/v1/businesses?select=*&city=eq.${encodeURIComponent(city)}&order=${order}&limit=${PAGE}&offset=${offset}`;
   if (area) url += `&area=eq.${encodeURIComponent(area)}`;
   if (cat) url += `&main_category=eq.${encodeURIComponent(cat)}`;
-  else url += QUICK[quick]();
+  if (sub) url += `&sub_category=eq.${encodeURIComponent(sub)}`;
   if (phoneOnly) url += `&phone=not.is.null`;
   if (q) {
     const term = encodeURIComponent(`*${q}*`);
@@ -313,11 +495,13 @@ async function load(resetList){
     currentRows = currentRows.concat(rows);
     $("grid").insertAdjacentHTML("beforeend", rows.map((b, i) => card(b, startIdx + i)).join(""));
     offset += rows.length;
-    $("count").textContent = total ? `${city} — ${total.toLocaleString("ar-EG")} نشاط` : "";
-    if (!total) $("grid").innerHTML = `<div class="empty">لسه مفيش نتائج مطابقة في ${esc(city)} — جرّب كلمة تانية أو وسّع البحث.</div>`;
+    const areaLabel = area ? area.replace(new RegExp("^" + city + "\\s*—\\s*"), "").trim() : "";
+    $("resultsTitle").textContent = `الأنشطة المتاحة في ${city}${areaLabel ? " — " + areaLabel : ""}`;
+    $("count").textContent = total ? `عرض ${total.toLocaleString("ar-EG")} نشاط متاح للاتصال أو الزيارة` : "";
+    $("empty").hidden = total !== 0;
     $("more").hidden = offset >= total;
   } catch(e) {
-    $("grid").innerHTML = `<div class="empty">حصلت مشكلة في التحميل، جرّب تاني.</div>`;
+    $("empty").hidden = false;
   }
   $("spin").hidden = true; loading = false;
 }
@@ -328,37 +512,60 @@ function renderCities(){
   $("formCity").innerHTML = CITIES.map(c => `<option>${esc(c)}</option>`).join("");
 }
 
-$("citySel").addEventListener("change", e => { city = e.target.value; loadAreas(); loadCategories(); reset(); });
-$("areaSel").addEventListener("change", reset);
-$("catSel").addEventListener("change", () => {
-  if ($("catSel").value) setQuick("all", false);
-  reset();
+function clearQuick(){
+  quick = "";
+  document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+}
+function resetFilters(){
+  $("q").value = ""; $("clearQ").style.display = "none";
+  $("areaSel").value = ""; $("catSel").value = "";
+  phoneOnly = false;
+  $("phoneToggle").classList.remove("on");
+  $("phoneToggle").setAttribute("aria-pressed", "false");
+  clearQuick(); loadSubs(); reset();
+}
+
+$("citySel").addEventListener("change", e => {
+  city = e.target.value;
+  $("heroCity").textContent = city;
+  loadAreas(); loadCategories(); loadSubs(); reset();
 });
+$("areaSel").addEventListener("change", reset);
+$("catSel").addEventListener("change", () => { clearQuick(); loadSubs(); reset(); });
 let debounce;
-$("q").addEventListener("input", () => { clearTimeout(debounce); debounce = setTimeout(reset, 300); });
+$("q").addEventListener("input", () => {
+  $("clearQ").style.display = $("q").value ? "block" : "none";
+  clearTimeout(debounce); debounce = setTimeout(reset, 300);
+});
+$("clearQ").onclick = () => { $("q").value = ""; $("clearQ").style.display = "none"; reset(); };
+$("searchGo").onclick = () => { reset(); $("resultsHead").scrollIntoView({behavior:"smooth"}); };
 $("more").onclick = () => load(false);
+$("resetBtn").onclick = resetFilters;
 $("grid").addEventListener("click", e => {
   const el = e.target.closest(".card");
   if (el) openModal(currentRows[Number(el.dataset.idx)]);
 });
-function setQuick(name, reload = true){
-  quick = name;
-  document.querySelectorAll(".qbtn").forEach(b => b.classList.toggle("active", b.dataset.quick === name));
-  if (reload) { $("catSel").value = ""; reset(); }
-}
-document.querySelectorAll(".qbtn").forEach(b => b.onclick = () => setQuick(b.dataset.quick));
+document.querySelectorAll(".pill").forEach(b => b.onclick = () => {
+  quick = (quick === b.dataset.quick) ? "" : b.dataset.quick;
+  document.querySelectorAll(".pill").forEach(x => x.classList.toggle("active", x.dataset.quick === quick));
+  $("catSel").value = "";
+  loadSubs(); reset();
+});
+$("subchips").addEventListener("click", e => {
+  const el = e.target.closest(".schip");
+  if (!el) return;
+  sub = el.dataset.sub;
+  document.querySelectorAll(".schip").forEach(c => c.classList.toggle("active", c === el));
+  reset();
+});
 $("phoneToggle").onclick = () => {
   phoneOnly = !phoneOnly;
   $("phoneToggle").classList.toggle("on", phoneOnly);
+  $("phoneToggle").setAttribute("aria-pressed", String(phoneOnly));
   reset();
 };
-$("logoHome").onclick = e => {
-  e.preventDefault();
-  $("q").value = ""; $("areaSel").value = ""; $("catSel").value = "";
-  phoneOnly = false; $("phoneToggle").classList.remove("on");
-  setQuick("all");
-  window.scrollTo({top: 0, behavior: "smooth"});
-};
+$("sortSel").addEventListener("change", e => { sortBy = e.target.value; reset(); });
+$("logoHome").onclick = e => { e.preventDefault(); resetFilters(); window.scrollTo({top:0, behavior:"smooth"}); };
 
 const themeBtn = $("themeBtn");
 function applyTheme(dark){
@@ -379,7 +586,7 @@ async function loadOffers(){
       <div class="meta">${esc(o.businesses?.business_name || "")}${o.businesses?.city ? " — " + esc(o.businesses.city) : ""}</div>
       ${o.description ? `<div class="meta">${esc(o.description)}</div>` : ""}
     </div>`).join("");
-  } catch(e) { /* keep placeholder */ }
+  } catch(e) {}
 }
 
 $("addForm").addEventListener("submit", async e => {
@@ -391,8 +598,8 @@ $("addForm").addEventListener("submit", async e => {
     headers: {...headers, "Content-Type": "application/json", Prefer: "return=minimal"},
     body: JSON.stringify(data)
   });
-  if (r.ok) { e.target.reset(); $("addOk").style.display = "block"; }
-  else alert("حصلت مشكلة في الإرسال، جرّب تاني.");
+  if (r.ok) { e.target.reset(); $("addOk").style.display = "block"; toast("وصلنا طلبك، هنراجعه وننشر محلك قريب"); }
+  else toast("حصلت مشكلة في الإرسال، جرّب تاني");
 });
 
 renderCities(); loadAreas(); loadCategories(); reset(); loadOffers();
