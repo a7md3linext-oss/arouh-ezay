@@ -454,19 +454,38 @@ async function loadCategories(){
 
 function activeCategory(){ return $("catSel").value || (quick ? QUICK[quick] : ""); }
 
+const PINNED = {
+  "مطاعم": [
+    { label: "🌯 شاورما", kw: ["شاورما", "سوري"] },
+    { label: "🍔 برجر", kw: ["برجر"] },
+    { label: "🥞 كريب", kw: ["كريب"] },
+    { label: "🍕 بيتزا", kw: ["بيتزا"] }
+  ],
+  "مقاهي": [
+    { label: "☕ قهوة مختصة", kw: ["قهوة مختصة", "كوفي"] },
+    { label: "🧃 عصائر وجوس", kw: ["عصائر", "عصير", "جوس", "سموثي"] },
+    { label: "🧊 آيس كوفي ومشروبات باردة", kw: ["آيس", "ايس", "ميلك", "بارد"] }
+  ]
+};
+let subKw = null;
+
 async function loadSubs(){
   const cat = activeCategory(), box = $("subchips");
-  sub = "";
+  sub = ""; subKw = null;
   if (!cat) { box.classList.remove("show"); box.innerHTML = ""; return; }
+  const pinned = PINNED[cat] || [];
+  let subs = [];
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/city_subcategories?city=eq.${encodeURIComponent(city)}&main_category=eq.${encodeURIComponent(cat)}&order=n.desc&limit=14`, {headers});
     const rows = r.ok ? await r.json() : [];
-    const subs = rows.map(x => x.sub_category).filter(s => s && s !== cat);
-    if (subs.length < 2) { box.classList.remove("show"); box.innerHTML = ""; return; }
-    box.innerHTML = `<button type="button" class="schip active" data-sub="">الكل</button>` +
-      subs.map(s => `<button type="button" class="schip" data-sub="${esc(s)}">${esc(s)}</button>`).join("");
-    box.classList.add("show");
-  } catch(e) { box.classList.remove("show"); box.innerHTML = ""; }
+    subs = rows.map(x => x.sub_category).filter(s => s && s !== cat &&
+      !pinned.some(p => p.kw.some(k => s.includes(k))));
+  } catch(e) {}
+  if (!pinned.length && subs.length < 2) { box.classList.remove("show"); box.innerHTML = ""; return; }
+  box.innerHTML = `<button type="button" class="schip active" data-sub="">الكل</button>` +
+    pinned.map((p, i) => `<button type="button" class="schip" data-kw="${i}">${esc(p.label)}</button>`).join("") +
+    subs.map(s => `<button type="button" class="schip" data-sub="${esc(s)}">${esc(s)}</button>`).join("");
+  box.classList.add("show");
 }
 
 async function load(resetList){
@@ -480,6 +499,14 @@ async function load(resetList){
   if (area) url += `&area=eq.${encodeURIComponent(area)}`;
   if (cat) url += `&main_category=eq.${encodeURIComponent(cat)}`;
   if (sub) url += `&sub_category=eq.${encodeURIComponent(sub)}`;
+  if (subKw && subKw.length) {
+    const parts = [];
+    subKw.forEach(k => {
+      const t = encodeURIComponent(`*${k}*`);
+      parts.push(`sub_category.ilike.${t}`, `business_name.ilike.${t}`);
+    });
+    url += `&or=(${parts.join(",")})`;
+  }
   if (phoneOnly) url += `&phone=not.is.null`;
   if (q) {
     const term = encodeURIComponent(`*${q}*`);
@@ -554,7 +581,14 @@ document.querySelectorAll(".pill").forEach(b => b.onclick = () => {
 $("subchips").addEventListener("click", e => {
   const el = e.target.closest(".schip");
   if (!el) return;
-  sub = el.dataset.sub;
+  if (el.dataset.kw !== undefined && el.dataset.kw !== "") {
+    const pinned = PINNED[activeCategory()] || [];
+    subKw = pinned[Number(el.dataset.kw)]?.kw || null;
+    sub = "";
+  } else {
+    sub = el.dataset.sub || "";
+    subKw = null;
+  }
   document.querySelectorAll(".schip").forEach(c => c.classList.toggle("active", c === el));
   reset();
 });
