@@ -7,22 +7,22 @@
 <meta name="description" content="اسأل زوزو عن أقرب مطعم، كافيه، عيادة أو أي نشاط في طنطا والمنصورة وكفر الشيخ والمحلة والإسكندرية والشروق والعبور وبورسعيد ومرسى مطروح وجمصة ورأس البر.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@800" rel="stylesheet">
 <style>
 :root{
-  --bg:#f7f4ec; --surface:#ffffff; --surface-2:#f1ede1; --ink:#17251f; --muted:#64736a;
-  --line:#e4ddcb; --brand:#0c5f50; --brand-ink:#ffffff; --accent:#d94f2b; --amber:#b97a14;
-  --tint:#e3efe9; --tint-2:#fbe9e2;
+  --bg:#F8F9FA; --surface:#ffffff; --surface-2:#F1F3F5; --ink:#111827; --muted:#6B7280;
+  --line:#E5E7EB; --brand:#EA580C; --brand-ink:#ffffff; --accent:#EA580C; --amber:#b97a14;
+  --tint:#FFF1E6; --tint-2:#FFF1E6;
   --shadow:0 1px 2px rgba(23,37,31,.05),0 8px 24px rgba(23,37,31,.06);
 }
 html.dark{
-  --bg:#0e1512; --surface:#16201b; --surface-2:#1c2922; --ink:#edf3ef; --muted:#9db0a4;
-  --line:#27362d; --brand:#159a7c; --accent:#f0704a; --tint:#14332a; --tint-2:#3a2119;
+  --bg:#0D0F12; --surface:#16191F; --surface-2:#1C2027; --ink:#F3F4F6; --muted:#9CA3AF;
+  --line:#262A33; --brand:#F97316; --accent:#F97316; --tint:#2A1A0E; --tint-2:#2A1A0E;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:"IBM Plex Sans Arabic",Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 a{color:inherit}
 button{font-family:inherit;cursor:pointer}
@@ -54,7 +54,7 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surfa
 .hero{padding:26px 0 6px;text-align:center}
 .hero .kicker{display:inline-flex;align-items:center;gap:8px;background:var(--tint);color:var(--brand);
   border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:.8rem;font-weight:800}
-html.dark .hero .kicker{color:#5fd3b3}
+html.dark .hero .kicker{color:#FDBA74}
 .hero .kicker i{width:8px;height:8px;border-radius:50%;background:#1faa6b;display:block}
 .hero h1{margin:12px 0 4px;font-size:clamp(1.7rem,4.5vw,2.5rem);font-weight:900;line-height:1.3}
 .hero h1 .z{color:var(--accent)}
@@ -126,8 +126,12 @@ html.dark .cat-chip{color:#5fd3b3}
 .badges{display:flex;flex-wrap:wrap;gap:7px}
 .badge{display:inline-flex;align-items:center;gap:5px;background:var(--surface-2);border-radius:9px;
   padding:4px 10px;font-size:.79rem;font-weight:700;color:var(--ink)}
+.badge.open{background:#e6f6ec;color:#15803d;border-color:#bbe7c8}
+html.dark .badge.open{background:#12291a;color:#4ade80;border-color:#1e4630}
 .badge.offer{background:var(--tint);color:var(--brand)}
-html.dark .badge.offer{color:#5fd3b3}
+html.dark .badge.open{background:#e6f6ec;color:#15803d;border-color:#bbe7c8}
+html.dark .badge.open{background:#12291a;color:#4ade80;border-color:#1e4630}
+.badge.offer{color:#5fd3b3}
 .desc{color:var(--muted);font-size:.9rem;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;
   -webkit-box-orient:vertical;overflow:hidden}
 .card-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
@@ -226,7 +230,7 @@ footer p{color:var(--muted);font-size:.9rem;line-height:1.9;margin:6px 0 0}
 <div class="wrap">
   <div class="hero">
     <span class="kicker"><i></i>ابحث بالمدينة والمنطقة ووصل في ثواني</span>
-    <h1>اسأل <span class="z">زوزو</span> عن أي مكان في <span id="heroCity">طنطا</span></h1>
+    <h1>عاوز تعرف؟ <span class="z">اسأل زوزو</span> عن أي مكان في <span id="heroCity">طنطا</span></h1>
     <p>أروح إزاي؟ زوزو دليلك — مطاعم وكافيهات وعيادات وخدمات، ببيانات حقيقية.</p>
 
     <div class="search-card">
@@ -270,7 +274,10 @@ footer p{color:var(--muted);font-size:.9rem;line-height:1.9;margin:6px 0 0}
     </div>
     <div class="tools">
       <button type="button" class="toggle" id="phoneToggle" aria-pressed="false">
-        <span class="track"><span class="knob"></span></span>برقم تليفون مباشر
+        <span class="track"><span class="knob"></span></span>📞 برقم تليفون فقط
+      </button>
+      <button type="button" class="toggle" id="openToggle" aria-pressed="false">
+        <span class="track"><span class="knob"></span></span>🟢 مفتوح الآن
       </button>
       <div class="sort-box">
         <span>ترتيب:</span>
@@ -356,7 +363,7 @@ const QUICK = { restaurants:"مطاعم", cafes:"مقاهي", outings:"ترفي�
 const ICONS = { "مطاعم":"🍽️","مقاهي":"☕","صحة":"🩺","تجميل":"✂️","ترفيه":"🎡","ملابس":"👕",
   "تسوق":"🛍️","حلويات":"🍰","فنادق":"🏨","تعليم وتدريب":"🎓","سيارات":"🚗","رياضة":"🏋️",
   "أثاث ومفروشات":"🛋️","خدمات":"🛠️","مكتبات":"📚","سوبر ماركت":"🛒" };
-let city = CITIES[0], quick = "", sub = "", phoneOnly = false, sortBy = "name";
+let city = CITIES[0], quick = "", sub = "", phoneOnly = false, openNow = false, sortBy = "name";
 let offset = 0, total = 0, loading = false, currentRows = [];
 
 const $ = id => document.getElementById(id);
@@ -375,10 +382,53 @@ function toast(msg){
 function actionButtons(b, mainLabel){
   const btns = [`<button type="button" class="btn main" data-details>التفاصيل</button>`];
   if (b.phone) btns.push(`<a class="btn call" href="tel:${esc(cleanPhone(b.phone))}" onclick="event.stopPropagation()">📞 اتصال</a>`);
+  if (b.phone) btns.push(`<button type="button" class="btn" onclick="copyPhone('${esc(cleanPhone(b.phone))}', event)" title="نسخ الرقم">📋 نسخ الرقم</button>`);
   if (isMobile(b.phone)) btns.push(`<a class="btn" href="https://wa.me/2${esc(cleanPhone(b.phone))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">واتساب</a>`);
   const q = encodeURIComponent([b.business_name, b.area, b.city].filter(Boolean).join(" "));
   btns.push(`<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener" onclick="event.stopPropagation()">الاتجاهات</a>`);
   return btns.join("");
+}
+
+function parseHours(h){
+  if (!h) return null;
+  const t = String(h).trim();
+  if (/24\s*(ساعة|h)|على مدار الساعة/.test(t)) return {open:0, close:24};
+  const norm = t.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  const m = norm.match(/(\d{1,2})(?::(\d{2}))?\s*(ص|م|AM|PM|am|pm)?\s*[\-–—إلى]+\s*(\d{1,2})(?::(\d{2}))?\s*(ص|م|AM|PM|am|pm)?/);
+  if (!m) return null;
+  const conv = (hh, mm, ap, isEnd) => {
+    hh = parseInt(hh, 10); mm = parseInt(mm || "0", 10);
+    const pm = ap && /^(م|PM|pm)$/.test(ap), am = ap && /^(ص|AM|am)$/.test(ap);
+    if (pm && hh < 12) hh += 12;
+    if (pm && hh === 12 && isEnd) hh = 24;
+    if (am && hh === 12) hh = isEnd ? 24 : 0;
+    return hh + mm / 60;
+  };
+  let open = conv(m[1], m[2], m[3], false), close = conv(m[4], m[5], m[6], true);
+  if (close <= open) close += 24;
+  return {open, close};
+}
+function isOpenNow(h){
+  const p = parseHours(h);
+  if (!p) return null;
+  const now = new Date();
+  let cur = now.getHours() + now.getMinutes() / 60;
+  if (cur < p.open && p.close > 24) cur += 24;
+  return cur >= p.open && cur < p.close;
+}
+function copyPhone(phone, ev){
+  if (ev) ev.stopPropagation();
+  const done = () => toast("تم نسخ الرقم: " + phone);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(phone).then(done).catch(() => fallbackCopy(phone, done));
+  } else fallbackCopy(phone, done);
+}
+function fallbackCopy(text, done){
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); done(); } catch(e) { toast("تعذر النسخ"); }
+  document.body.removeChild(ta);
 }
 
 function card(b, i){
@@ -394,6 +444,7 @@ function card(b, i){
     <div class="badges">
       ${areaLabel ? `<span class="badge">📍 ${esc(b.city)} • ${esc(areaLabel)}</span>` : `<span class="badge">📍 ${esc(b.city)}</span>`}
       ${b.phone ? `<span class="badge offer">📞 رقم مباشر</span>` : ""}
+      ${isOpenNow(b.working_hours) === true ? `<span class="badge open">● مفتوح الآن</span>` : ""}
     </div>
     ${b.description ? `<div class="desc">${esc(b.description)}</div>` : ""}
     <div class="card-foot">
@@ -419,6 +470,7 @@ function openModal(b){
   const q = encodeURIComponent([b.business_name, b.area, b.city].filter(Boolean).join(" "));
   const acts = [];
   if (b.phone) acts.push(`<a class="btn main" href="tel:${esc(cleanPhone(b.phone))}">📞 اتصال مباشر</a>`);
+  if (b.phone) acts.push(`<button type="button" class="btn" onclick="copyPhone('${esc(cleanPhone(b.phone))}', event)">📋 نسخ الرقم</button>`);
   if (isMobile(b.phone)) acts.push(`<a class="btn call" href="https://wa.me/2${esc(cleanPhone(b.phone))}" target="_blank" rel="noopener">واتساب</a>`);
   acts.push(`<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">الاتجاهات على الخريطة</a>`);
   $("mActions").innerHTML = acts.join("");
@@ -431,7 +483,8 @@ async function loadAreas(){
   $("areaSel").innerHTML = `<option value="">كل المناطق</option>`;
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/city_areas?city=eq.${encodeURIComponent(city)}&order=n.desc&limit=200`, {headers});
-    const rows = r.ok ? await r.json() : [];
+    let rows = r.ok ? await r.json() : [];
+    if (openNow) rows = rows.filter(b => isOpenNow(b.working_hours) === true);
     const seen = new Set(), opts = [];
     for (const x of rows) {
       const label = x.area.replace(new RegExp("^" + city + "\\s*—\\s*"), "").trim();
@@ -446,7 +499,8 @@ async function loadAreas(){
 async function loadCategories(){
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/city_categories?city=eq.${encodeURIComponent(city)}&order=n.desc`, {headers});
-    const rows = r.ok ? await r.json() : [];
+    let rows = r.ok ? await r.json() : [];
+    if (openNow) rows = rows.filter(b => isOpenNow(b.working_hours) === true);
     $("catSel").innerHTML = `<option value="">كل الأنواع</option>` +
       rows.map(x => `<option value="${esc(x.main_category)}">${esc(x.main_category)}</option>`).join("");
   } catch(e) {}
@@ -477,7 +531,8 @@ async function loadSubs(){
   let subs = [];
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/city_subcategories?city=eq.${encodeURIComponent(city)}&main_category=eq.${encodeURIComponent(cat)}&order=n.desc&limit=14`, {headers});
-    const rows = r.ok ? await r.json() : [];
+    let rows = r.ok ? await r.json() : [];
+    if (openNow) rows = rows.filter(b => isOpenNow(b.working_hours) === true);
     subs = rows.map(x => x.sub_category).filter(s => s && s !== cat &&
       !pinned.some(p => p.kw.some(k => s.includes(k))));
   } catch(e) {}
@@ -495,7 +550,7 @@ async function load(resetList){
   const order = sortBy === "phone" ? "phone.desc.nullslast,business_name.asc"
     : sortBy === "recent" ? "verification_date.desc.nullslast,business_name.asc"
     : "business_name.asc";
-  let url = `${SUPABASE_URL}/rest/v1/businesses?select=*&city=eq.${encodeURIComponent(city)}&order=${order}&limit=${PAGE}&offset=${offset}`;
+  let url = `${SUPABASE_URL}/rest/v1/businesses?select=*&city=eq.${encodeURIComponent(city)}&order=${order}&limit=${openNow ? 300 : PAGE}&offset=${openNow ? 0 : offset}`;
   if (area) url += `&area=eq.${encodeURIComponent(area)}`;
   if (cat) url += `&main_category=eq.${encodeURIComponent(cat)}`;
   if (sub) url += `&sub_category=eq.${encodeURIComponent(sub)}`;
@@ -508,15 +563,17 @@ async function load(resetList){
     url += `&or=(${parts.join(",")})`;
   }
   if (phoneOnly) url += `&phone=not.is.null`;
+  if (openNow) url += `&working_hours=not.is.null`;
   if (q) {
     const term = encodeURIComponent(`*${q}*`);
     url += `&or=(business_name.ilike.${term},sub_category.ilike.${term},main_category.ilike.${term},area.ilike.${term})`;
   }
   try {
     const r = await fetch(url, {headers: {...headers, Prefer: "count=exact"}});
-    const rows = r.ok ? await r.json() : [];
+    let rows = r.ok ? await r.json() : [];
+    if (openNow) rows = rows.filter(b => isOpenNow(b.working_hours) === true);
     const cr = r.headers.get("content-range") || "";
-    total = cr.includes("/") ? parseInt(cr.split("/")[1], 10) : rows.length;
+    total = openNow ? rows.length : (cr.includes("/") ? parseInt(cr.split("/")[1], 10) : rows.length);
     if (resetList) { $("grid").innerHTML = ""; currentRows = []; }
     const startIdx = currentRows.length;
     currentRows = currentRows.concat(rows);
@@ -524,9 +581,9 @@ async function load(resetList){
     offset += rows.length;
     const areaLabel = area ? area.replace(new RegExp("^" + city + "\\s*—\\s*"), "").trim() : "";
     $("resultsTitle").textContent = `الأنشطة المتاحة في ${city}${areaLabel ? " — " + areaLabel : ""}`;
-    $("count").textContent = total ? `عرض ${total.toLocaleString("ar-EG")} نشاط متاح للاتصال أو الزيارة` : "";
+    $("count").textContent = total ? (openNow ? `عرض ${total.toLocaleString("ar-EG")} نشاط مفتوح الآن حسب مواعيده المنشورة` : `عرض ${total.toLocaleString("ar-EG")} نشاط متاح للاتصال أو الزيارة`) : "";
     $("empty").hidden = total !== 0;
-    $("more").hidden = offset >= total;
+    $("more").hidden = openNow || offset >= total;
   } catch(e) {
     $("empty").hidden = false;
   }
@@ -546,9 +603,11 @@ function clearQuick(){
 function resetFilters(){
   $("q").value = ""; $("clearQ").style.display = "none";
   $("areaSel").value = ""; $("catSel").value = "";
-  phoneOnly = false;
+  phoneOnly = false; openNow = false;
   $("phoneToggle").classList.remove("on");
   $("phoneToggle").setAttribute("aria-pressed", "false");
+  $("openToggle").classList.remove("on");
+  $("openToggle").setAttribute("aria-pressed", "false");
   clearQuick(); loadSubs(); reset();
 }
 
@@ -598,6 +657,12 @@ $("phoneToggle").onclick = () => {
   $("phoneToggle").setAttribute("aria-pressed", String(phoneOnly));
   reset();
 };
+$("openToggle").onclick = () => {
+  openNow = !openNow;
+  $("openToggle").classList.toggle("on", openNow);
+  $("openToggle").setAttribute("aria-pressed", String(openNow));
+  reset();
+};
 $("sortSel").addEventListener("change", e => { sortBy = e.target.value; reset(); });
 $("logoHome").onclick = e => { e.preventDefault(); resetFilters(); window.scrollTo({top:0, behavior:"smooth"}); };
 
@@ -613,7 +678,8 @@ try { if (localStorage.getItem("yalla_theme") === "dark") applyTheme(true); } ca
 async function loadOffers(){
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/offers?select=*,businesses(business_name,city,phone)&is_active=eq.true&order=created_at.desc&limit=20`, {headers});
-    const rows = r.ok ? await r.json() : [];
+    let rows = r.ok ? await r.json() : [];
+    if (openNow) rows = rows.filter(b => isOpenNow(b.working_hours) === true);
     if (!rows.length) return;
     $("offers").innerHTML = rows.map(o => `<div class="offer">
       <b>${esc(o.title)}</b>${o.discount_percent ? ` <span class="disc">خصم ${o.discount_percent}%</span>` : ""}
