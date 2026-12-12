@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أروح إزاي؟ — زوزو دليلي</title>
+<meta name="description" content="اسأل زوزو عن أقرب مطعم، عيادة، صيدلية أو أي نشاط في طنطا والمنصورة وكفر الشيخ والمحلة وبورسعيد ومرسى مطروح وجمصة ورأس البر.">
+<style>
+:root{
+  --ink:#17352e; --teal:#0e6b5c; --teal-dark:#0a4f43; --accent:#f2a541;
+  --bg:#f7f5f0; --card:#ffffff; --muted:#6b7a75; --line:#e4e0d6;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(160deg,var(--teal-dark),var(--teal));color:#fff;padding:28px 16px 20px;text-align:center}
+header h1{margin:0;font-size:2.2rem;font-weight:800}
+.slogan{display:inline-block;margin-top:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
+  padding:6px 16px;border-radius:999px;font-size:1rem;font-weight:600}
+.sub{margin:12px auto 0;max-width:560px;opacity:.92;font-size:.98rem;line-height:1.7}
+main{max-width:1080px;margin:0 auto;padding:16px}
+.cities{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;scrollbar-width:none}
+.cities::-webkit-scrollbar{display:none}
+.city{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  padding:9px 18px;border-radius:999px;font-size:1rem;cursor:pointer;font-weight:600}
+.city.active{background:var(--teal);border-color:var(--teal);color:#fff}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.tools input[type=search]{flex:1 1 220px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:1rem;background:#fff}
+.tools select{flex:0 1 200px;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:1rem;background:#fff}
+.count{color:var(--muted);font-size:.92rem;margin:8px 2px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:7px}
+.card h3{margin:0;font-size:1.08rem;line-height:1.5}
+.cat{color:var(--teal);font-weight:700;font-size:.88rem}
+.meta{color:var(--muted);font-size:.92rem;line-height:1.65}
+.card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.btn{display:inline-block;text-decoration:none;padding:8px 14px;border-radius:10px;font-size:.92rem;font-weight:700;border:1px solid var(--line);color:var(--ink);background:#fff}
+.btn.call{background:var(--teal);border-color:var(--teal);color:#fff}
+.more{display:block;margin:22px auto;padding:13px 34px;border:none;border-radius:12px;background:var(--accent);
+  color:#3a2403;font-size:1.05rem;font-weight:800;cursor:pointer}
+.more[disabled]{opacity:.55;cursor:default}
+section.block{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:26px 0}
+section.block h2{margin:0 0 8px;font-size:1.35rem}
+.badge{display:inline-block;background:#fff3df;color:#8a5a12;border:1px solid #f2d5a0;border-radius:999px;
+  padding:4px 12px;font-size:.85rem;font-weight:700;margin-bottom:10px}
+.offer{border:1px dashed var(--accent);border-radius:14px;padding:14px;margin:10px 0;background:#fffaf1}
+.offer b{font-size:1.05rem}
+.disc{color:#b3540a;font-weight:800}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+form label{font-size:.9rem;font-weight:700;display:flex;flex-direction:column;gap:6px}
+form input,form select,form textarea{padding:11px;border:1px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit}
+form .full{grid-column:1/-1}
+form button{grid-column:1/-1;padding:14px;border:none;border-radius:12px;background:var(--teal);color:#fff;
+  font-size:1.05rem;font-weight:800;cursor:pointer}
+.ok{background:#e7f5ef;border:1px solid #bfe3d4;color:var(--teal-dark);border-radius:12px;padding:12px;margin-top:12px;display:none}
+footer{text-align:center;color:var(--muted);padding:26px 16px 40px;font-size:.92rem;line-height:1.8}
+.empty{text-align:center;color:var(--muted);padding:34px 10px;font-size:1.02rem}
+.spin{text-align:center;color:var(--muted);padding:26px}
+</style>
+</head>
+<body>
+<header>
+  <h1>أروح إزاي؟</h1>
+  <div class="slogan">زوزو دليلي — اسأل زوزو، دليلك</div>
+  <p class="sub">اسأل زوزو عن أقرب مطعم.. اسأل زوزو عن عيادة.. اسأل زوزو عن صيدلية.
+  آلاف الأنشطة في مدن وسط الدلتا والمصايف، في مكان واحد.</p>
+</header>
+
+<main>
+  <nav class="cities" id="cities"></nav>
+  <div class="tools">
+    <input type="search" id="q" placeholder="ابحث بالاسم أو النشاط… مثال: كافيه، صيدلية، حلويات">
+    <select id="cat"><option value="">كل الأقسام</option></select>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+  <div class="spin" id="spin" hidden>اسأل زوزو… بنجهّز الأنشطة</div>
+  <button class="more" id="more" hidden>عرض المزيد</button>
+
+  <section class="block" id="offersBlock">
+    <span class="badge">زوزو دليلي</span>
+    <h2>العروض</h2>
+    <div id="offers"><p class="meta">أول العروض قريباً — تابعنا.</p></div>
+    <p class="meta">عرضنا حقيقي ومضمون: أي محل ينشر خصم وهمي أو ما يلتزمش بعرضه،
+    العرض بيتمسح ويتوجّه له تحذير، ولو كررها بيتحط في قائمة «احذر» أو يتشال من الموقع.</p>
+  </section>
+
+  <section class="block" id="addBlock">
+    <span class="badge">إلحق الفرصة</span>
+    <h2>أضف محلك</h2>
+    <p class="meta">أول 3 شهور مجاناً: اشترك بعرض حقيقي (خصم 10% أو توصيل مجاني) بدل ما تدفع.
+    املأ البيانات وهنراجعها وننشر محلك.</p>
+    <form id="addForm">
+      <label>اسم المحل *<input name="business_name" required></label>
+      <label>المدينة
+        <select name="city" id="formCity"></select>
+      </label>
+      <label>القسم<input name="main_category" placeholder="مطاعم / مقاهي / صحة…"></label>
+      <label>النشاط بالتفصيل<input name="sub_category"></label>
+      <label>العنوان<input name="address"></label>
+      <label>المنطقة / الشارع<input name="area"></label>
+      <label>رقم التليفون<input name="phone" inputmode="tel" placeholder="01xxxxxxxxx"></label>
+      <label>مواعيد العمل<input name="working_hours"></label>
+      <label class="full">عرضك في «إلحق الفرصة»<input name="offer_text" placeholder="مثال: خصم 10% لأي حد ييجي من الموقع"></label>
+      <label class="full">نبذة عن المحل<textarea name="description" rows="2"></textarea></label>
+      <button type="submit">ابعت طلب الإضافة</button>
+    </form>
+    <div class="ok" id="addOk">وصلنا طلبك ✅ هنراجعه وننشر محلك قريب. اسأل زوزو دايماً!</div>
+  </section>
+</main>
+
+<footer>
+  أروح إزاي؟ — زوزو دليلي، اسأل زوزو، دليلك<br>
+  البيانات من مصادر علنية (خرائط وصفحات الأنشطة) وتُحدَّث باستمرار.
+</footer>
+
+<script>
+const SUPABASE_URL = "https://uaphqlpwkveybzwhboib.supabase.co";
+const ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVhcGhxbHB3a3ZleWJ6d2hib2liIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwNzQ5NDYsImV4cCI6MjExMjY1MDk0Nn0.bu4qENU4Hsepr0ApwwLLR4wogs2HK5soe--cm8hZ9-M";
+const CITIES = ["طنطا","المنصورة","كفر الشيخ","المحلة الكبرى","بورسعيد","مرسى مطروح","جمصة","رأس البر"];
+const PAGE = 24;
+let city = CITIES[0], offset = 0, total = 0, loading = false;
+
+const $ = id => document.getElementById(id);
+const headers = { apikey: ANON_KEY, Authorization: "Bearer " + ANON_KEY };
+const esc = s => (s ?? "").toString().replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function renderCities(){
+  $("cities").innerHTML = CITIES.map(c =>
+    `<button class="city${c===city?" active":""}" data-city="${esc(c)}">${esc(c)}</button>`).join("");
+  $("formCity").innerHTML = CITIES.map(c => `<option>${esc(c)}</option>`).join("");
+  document.querySelectorAll(".city").forEach(b => b.onclick = () => {
+    city = b.dataset.city; renderCities(); loadCategories(); reset();
+  });
+}
+
+async function loadCategories(){
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/city_categories?city=eq.${encodeURIComponent(city)}&order=n.desc`, {headers});
+  const rows = r.ok ? await r.json() : [];
+  $("cat").innerHTML = `<option value="">كل الأقسام</option>` +
+    rows.map(x => `<option value="${esc(x.main_category)}">${esc(x.main_category)} (${x.n})</option>`).join("");
+}
+
+function card(b){
+  const meta = [b.area, b.address].filter(Boolean).join(" — ");
+  const links = [];
+  if (b.phone) links.push(`<a class="btn call" href="tel:${esc(b.phone.replace(/\s/g,""))}">اتصال ${esc(b.phone)}</a>`);
+  if (b.website) links.push(`<a class="btn" href="${esc(b.website)}" target="_blank" rel="noopener">الموقع</a>`);
+  if (b.social_links) links.push(`<a class="btn" href="${esc(b.social_links.split(/\s+/)[0])}" target="_blank" rel="noopener">فيسبوك / سوشيال</a>`);
+  return `<article class="card">
+    <h3>${esc(b.business_name)}</h3>
+    <div class="cat">${esc([b.main_category, b.sub_category].filter(Boolean).join(" • "))}</div>
+    ${meta ? `<div class="meta">📍 ${esc(meta)}</div>` : ""}
+    ${b.working_hours ? `<div class="meta">🕐 ${esc(b.working_hours)}</div>` : ""}
+    ${b.description ? `<div class="meta">${esc(b.description)}</div>` : ""}
+    ${links.length ? `<div class="row">${links.join("")}</div>` : ""}
+  </article>`;
+}
+
+async function load(resetList){
+  if (loading) return; loading = true;
+  $("spin").hidden = false; $("more").hidden = true;
+  const q = $("q").value.trim(), cat = $("cat").value;
+  let url = `${SUPABASE_URL}/rest/v1/businesses?select=*&city=eq.${encodeURIComponent(city)}&order=business_name.asc&limit=${PAGE}&offset=${offset}`;
+  if (cat) url += `&main_category=eq.${encodeURIComponent(cat)}`;
+  if (q) {
+    const term = encodeURIComponent(`*${q}*`);
+    url += `&or=(business_name.ilike.${term},sub_category.ilike.${term},main_category.ilike.${term},area.ilike.${term})`;
+  }
+  try {
+    const r = await fetch(url, {headers: {...headers, Prefer: "count=exact"}});
+    const rows = r.ok ? await r.json() : [];
+    const cr = r.headers.get("content-range") || "";
+    total = cr.includes("/") ? parseInt(cr.split("/")[1], 10) : rows.length;
+    if (resetList) $("grid").innerHTML = "";
+    $("grid").insertAdjacentHTML("beforeend", rows.map(card).join(""));
+    offset += rows.length;
+    $("count").textContent = total
+      ? `${city}: ${total.toLocaleString("ar-EG")} نشاط — معروض ${offset.toLocaleString("ar-EG")}`
+      : "";
+    if (!total) $("grid").innerHTML = `<div class="empty">لسه مفيش نتائج مطابقة في ${esc(city)} — جرّب كلمة تانية أو قسم تاني.</div>`;
+    $("more").hidden = offset >= total;
+  } catch(e) {
+    $("grid").innerHTML = `<div class="empty">حصلت مشكلة في التحميل، جرّب تاني.</div>`;
+  }
+  $("spin").hidden = true; loading = false;
+}
+
+function reset(){ offset = 0; load(true); }
+
+let debounce;
+$("q").addEventListener("input", () => { clearTimeout(debounce); debounce = setTimeout(reset, 350); });
+$("cat").addEventListener("change", reset);
+$("more").onclick = () => load(false);
+
+async function loadOffers(){
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/offers?select=*,businesses(business_name,city,phone)&is_active=eq.true&order=created_at.desc&limit=20`, {headers});
+    const rows = r.ok ? await r.json() : [];
+    if (!rows.length) return;
+    $("offers").innerHTML = rows.map(o => `<div class="offer">
+      <b>${esc(o.title)}</b>${o.discount_percent ? ` <span class="disc">خصم ${o.discount_percent}%</span>` : ""}
+      <div class="meta">${esc(o.businesses?.business_name || "")}${o.businesses?.city ? " — " + esc(o.businesses.city) : ""}</div>
+      ${o.description ? `<div class="meta">${esc(o.description)}</div>` : ""}
+    </div>`).join("");
+  } catch(e) { /* keep placeholder */ }
+}
+
+$("addForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target).entries());
+  Object.keys(data).forEach(k => { if (!data[k].trim()) delete data[k]; });
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/submissions`, {
+    method: "POST",
+    headers: {...headers, "Content-Type": "application/json", Prefer: "return=minimal"},
+    body: JSON.stringify(data)
+  });
+  if (r.ok) { e.target.reset(); $("addOk").style.display = "block"; }
+  else alert("حصلت مشكلة في الإرسال، جرّب تاني.");
+});
+
+renderCities(); loadCategories(); reset(); loadOffers();
+</script>
+</body>
+</html>
