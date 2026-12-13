@@ -7,7 +7,7 @@
 <meta name="description" content="اسأل زوزو عن أقرب مطعم، كافيه، عيادة أو أي نشاط في طنطا والمنصورة وكفر الشيخ والمحلة والإسكندرية والشروق والعبور وبورسعيد ومرسى مطروح وجمصة ورأس البر.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@800" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@800" rel="stylesheet">
 <style>
 :root{
   --bg:#F8FAFC; --surface:#FFFFFF; --surface-2:#F1F5F9; --ink:#1E293B; --muted:#64748B;
@@ -22,7 +22,7 @@ html.dark{
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"IBM Plex Sans Arabic",Cairo,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:Tajawal,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 a{color:inherit}
 button{font-family:inherit;cursor:pointer}
@@ -39,7 +39,7 @@ header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surfa
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
 .brand-mark{width:40px;height:40px;border-radius:12px;background:var(--brand);color:#fff;
   display:flex;align-items:center;justify-content:center;font-size:1.15rem}
-.brand-name{font-family:"Plus Jakarta Sans",Cairo,sans-serif;font-size:1.55rem;font-weight:800;line-height:1;color:var(--ink)}
+.brand-name{font-family:"Plus Jakarta Sans",Tajawal,sans-serif;font-size:1.55rem;font-weight:800;line-height:1;color:var(--ink)}
 .brand-name b{color:var(--accent)}
 .brand-tag{font-size:.72rem;font-weight:700;color:var(--muted)}
 .nav-actions{display:flex;gap:8px;align-items:center}
@@ -71,13 +71,11 @@ html.dark .hero .kicker{color:#7DD3FC}
 .search-go{background:var(--brand);color:var(--brand-ink);border:0;border-radius:14px;padding:0 30px;
   font-weight:900;font-size:1rem}
 .search-go:active{transform:scale(.97)}
-.selects{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 .sel label{display:block;font-size:.74rem;font-weight:800;color:var(--muted);margin:0 4px 5px}
-.sel-box{position:relative;display:flex;align-items:center;gap:8px;background:var(--bg);
-  border:1px solid var(--line);border-radius:14px;padding:0 12px}
+.sel-box{position:relative;display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 10px;min-width:0;overflow:hidden}
 .sel-box:hover{border-color:var(--brand)}
-.sel-box select{flex:1;border:0;background:transparent;padding:12px 0;font-family:inherit;
-  font-weight:800;font-size:.94rem;color:var(--ink);outline:none;cursor:pointer;min-width:0}
+.sel-box select{flex:1;min-width:0;width:100%;appearance:none;border:0;background:transparent;padding:11px 0;font-family:inherit;font-weight:700;font-size:.88rem;color:var(--ink);outline:none;cursor:pointer;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
 .sel-box .chev{color:var(--muted);font-size:.75rem;pointer-events:none}
 
 /* Quick pills + sub filters */
@@ -174,7 +172,7 @@ form.add button{grid-column:1/-1;padding:14px;border:0;border-radius:13px;backgr
   padding:12px;margin-top:12px;display:none;font-weight:800}
 html.dark .ok{color:#5fd3b3}
 footer{border-top:1px solid var(--line);background:var(--surface);padding:30px 16px 40px;text-align:center;margin-top:34px}
-footer .fname{font-family:"Plus Jakarta Sans",Cairo,sans-serif;font-size:1.4rem;font-weight:800}
+footer .fname{font-family:"Plus Jakarta Sans",Tajawal,sans-serif;font-size:1.4rem;font-weight:800}
 footer .fname b{color:var(--accent)}
 footer p{color:var(--muted);font-size:.9rem;line-height:1.9;margin:6px 0 0}
 
@@ -202,9 +200,9 @@ footer p{color:var(--muted);font-size:.9rem;line-height:1.9;margin:6px 0 0}
 .toast.show{display:flex}
 .toast i{width:9px;height:9px;border-radius:50%;background:#2fd08c;display:block}
 @media(max-width:640px){
-  .selects{grid-template-columns:repeat(3,1fr);gap:7px}
-  .sel-box{padding:0 8px}
-  .sel-box select{font-size:.82rem}
+  .selects{gap:6px}
+  .sel-box{padding:0 7px;gap:4px}
+  .sel-box select{font-size:.8rem;padding:10px 0}
   .search-go{padding:0 20px}
   .brand-tag{display:none}
   .nav-btn span.lbl{display:none}
