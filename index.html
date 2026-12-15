@@ -3,340 +3,436 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>yalla | اسأل زوزو — أروح إزاي؟ زوزو دليلك</title>
-<meta name="description" content="اسأل زوزو عن أقرب مطعم، كافيه، عيادة أو أي نشاط في طنطا والمنصورة وكفر الشيخ والمحلة والإسكندرية والشروق والعبور وبورسعيد ومرسى مطروح وجمصة ورأس البر.">
+<!-- SITE_URL = https://a7md3linext-oss.github.io/arouh-ezay
+     الدومين مكتوب هنا في الـ head (لازم يبقى نص ثابت علشان فيسبوك وواتساب وجوجل مش بيشغّلوا JavaScript)
+     وفي const SITE_URL في السكريبت. لتغييره (مثلاً بعد ربط Cloudflare) شغّل: tools/set-site-url.sh https://الدومين-الجديد
+     والسكريبت بيغيّر كل الأماكن مرة واحدة. -->
+<title>اسأل زوزو | yalla — دليل المحلات والخدمات في مدينتك</title>
+<meta name="description" content="اسأل زوزو عن أي مطعم أو كافيه أو خدمة في مدينتك، والاقي العنوان والتليفون والاتجاهات في ثواني.">
+<link rel="canonical" href="https://a7md3linext-oss.github.io/arouh-ezay/">
+<meta name="theme-color" content="#0284C7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="yalla — اسأل زوزو">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="اسأل زوزو | yalla">
+<meta property="og:description" content="دليلك لأي محل أو خدمة في مدينتك: العنوان والتليفون والاتجاهات.">
+<meta property="og:url" content="https://a7md3linext-oss.github.io/arouh-ezay/">
+<meta property="og:image" content="https://a7md3linext-oss.github.io/arouh-ezay/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="yalla — اسأل زوزو">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://a7md3linext-oss.github.io/arouh-ezay/#website",
+      "url": "https://a7md3linext-oss.github.io/arouh-ezay/",
+      "name": "yalla — اسأل زوزو",
+      "alternateName": "اسأل زوزو",
+      "inLanguage": "ar-EG",
+      "publisher": { "@id": "https://a7md3linext-oss.github.io/arouh-ezay/#org" },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": { "@type": "EntryPoint", "urlTemplate": "https://a7md3linext-oss.github.io/arouh-ezay/?q={search_term_string}" },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://a7md3linext-oss.github.io/arouh-ezay/#org",
+      "name": "yalla — اسأل زوزو",
+      "url": "https://a7md3linext-oss.github.io/arouh-ezay/",
+      "logo": "https://a7md3linext-oss.github.io/arouh-ezay/og-image.png",
+      "email": "ask.zozo.yalla@gmail.com"
+    }
+  ]
+}
+</script>
+<script>
+/* ===== إعدادات yalla — عدّل هنا بس ===== */
+window.YALLA_CONFIG = {
+  ga4: "",           // Google Analytics 4 مثال: "G-ABC123XYZ" — مش بيشتغل غير بعد «موافق»
+  metaPixel: "",     // Meta Pixel ID — مش بيشتغل غير بعد «موافق»، ومش بيوصله نص البحث خالص
+  clarity: "",       // Microsoft Clarity — مش بيشتغل غير بعد «موافق»
+  leadEndpoint: "",  // لينك Google Apps Script (google-sheet-leads.gs) لأرقام العروض. فاضي = نموذج الأرقام مستخبي
+  bizEndpoint: "",   // لينك نفس الـ Apps Script لطلبات «أضف نشاطك». فاضي = الطلب بيتبعت إيميل
+  bizSupabase: false // true = «أضف نشاطك» يحفظ في جدول submissions زي اللايف القديم (لو الشيت مش متوصل)
+};
+</script>
+<script>
+/* تتبع بموافقة بس: مفيش أي سكريبت تتبع بيتحمّل قبل «موافق» */
+(function(){
+  var C=window.YALLA_CONFIG||{};
+  window.YALLA_HAS_TRACKERS=!!(C.ga4||C.metaPixel||C.clarity);
+  function consent(){ try{ return localStorage.getItem("yalla_consent"); }catch(e){ return null; } }
+  var LONG_NUM=/[0-9٠-٩۰-۹][0-9٠-٩۰-۹\s\-+()]{4,}/g;
+  window.yallaStripNumbers=function(s){ return String(s==null?"":s).replace(LONG_NUM,"[رقم]").trim(); };
+  function cleanLocation(){
+    try{ var u=new URL(location.href); u.hash=""; if(u.searchParams.has("q")) u.searchParams.set("q",yallaStripNumbers(u.searchParams.get("q"))); return u.toString(); }
+    catch(e){ return location.origin+location.pathname; }
+  }
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){ dataLayer.push(arguments); };
+  window.yallaLoadTrackers=function(){
+    if(window.__yallaTrackersOn) return; window.__yallaTrackersOn=true;
+    if(C.ga4){
+      var s=document.createElement("script"); s.async=true; s.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(C.ga4);
+      document.head.appendChild(s);
+      gtag("js",new Date()); gtag("config",C.ga4,{page_location:cleanLocation()});
+    }
+    if(C.metaPixel){
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+      s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+      fbq("init",C.metaPixel); fbq("track","PageView");
+    }
+    if(C.clarity){
+      (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;
+      t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",C.clarity);
+    }
+  };
+  if(consent()==="yes") window.yallaLoadTrackers();
+  var META_STD={call:"Contact",whatsapp:"Contact",directions:"FindLocation",search:"Search",view_business:"ViewContent"};
+  window.track=function(name,params){
+    params=params||{};
+    if(!window.__yallaTrackersOn) return;
+    var gp={}; for(var k in params) gp[k]=params[k];
+    if(gp.search_term!==undefined) gp.search_term=yallaStripNumbers(gp.search_term).slice(0,80);
+    try{ if(C.ga4) gtag("event",name,gp); }catch(e){}
+    var mp={}; for(var k2 in params) if(k2!=="search_term") mp[k2]=params[k2];
+    try{ if(C.metaPixel&&window.fbq){ if(META_STD[name]) fbq("track",META_STD[name],mp); else fbq("trackCustom",name,mp); } }catch(e){}
+    try{ if(C.clarity&&window.clarity) clarity("event",name); }catch(e){}
+  };
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@800" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F8FAFC; --surface:#FFFFFF; --surface-2:#F1F5F9; --ink:#1E293B; --muted:#64748B;
-  --line:#E2E8F0; --brand:#0284C7; --brand-ink:#ffffff; --accent:#0284C7; --amber:#F59E0B; --call:#10B981; --brand-hover:#0369A1; --call-hover:#059669;
-  --tint:#E0F2FE; --tint-2:#E0F2FE;
+  --bg:#E9ECEF; --surface:#FFFFFF; --surface-2:#F1F5F9; --ink:#1E293B; --muted:#64748B;
+  --line:#D8DEE4; --brand:#0284C7; --brand-hover:#0369A1; --brand-ink:#ffffff;
+  --call:#10B981; --call-hover:#059669; --tint:#E0F2FE; --tint-ink:#0369A1;
+  --open-bg:#D1FAE5; --open-ink:#047857;
   --shadow:0 2px 4px rgba(15,23,42,.04);
 }
 html.dark{
   --bg:#0D0F12; --surface:#16191F; --surface-2:#1C2027; --ink:#F3F4F6; --muted:#9CA3AF;
-  --line:#262A33; --brand:#38BDF8; --accent:#38BDF8; --tint:#0C2A3D; --tint-2:#0C2A3D; --call:#34D399; --brand-hover:#7DD3FC; --call-hover:#6EE7B7;
+  --line:#262A33; --brand:#38BDF8; --brand-hover:#7DD3FC; --brand-ink:#0B1220; --call:#34D399; --call-hover:#6EE7B7;
+  --tint:#0C2A3D; --tint-ink:#7DD3FC; --open-bg:#12291a; --open-ink:#4ade80;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%}
 body{margin:0;font-family:Tajawal,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 14px}
 a{color:inherit}
+a:hover{color:var(--brand-hover)}
 button{font-family:inherit;cursor:pointer}
-select{appearance:none;-webkit-appearance:none}
+img,select,input,textarea{max-width:100%}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .no-scrollbar{scrollbar-width:none}
 .no-scrollbar::-webkit-scrollbar{display:none}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.rise{animation:rise .35s ease-out both}
 
-/* Navbar */
-header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 88%,transparent);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand-mark{width:40px;height:40px;border-radius:12px;background:var(--brand);color:#fff;
-  display:flex;align-items:center;justify-content:center;font-size:1.15rem}
-.brand-name{font-family:"Plus Jakarta Sans",Tajawal,sans-serif;font-size:1.55rem;font-weight:800;line-height:1;color:var(--ink)}
-.brand-name b{color:var(--accent)}
-.brand-tag{font-size:.72rem;font-weight:700;color:var(--muted)}
-.nav-actions{display:flex;gap:8px;align-items:center}
-.nav-btn{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);
-  border-radius:12px;padding:9px 15px;font-weight:800;font-size:.88rem;color:var(--ink);text-decoration:none}
-.nav-btn.solid{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
-.nav-btn:active{transform:scale(.97)}
-.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);
-  color:var(--ink);font-size:1.05rem;display:flex;align-items:center;justify-content:center}
+/* 1) لوجو + بانر «اسأل زوزو» مضغوط */
+header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;height:52px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;min-width:0}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1rem;flex:none}
+.brand-name{font-size:1.35rem;font-weight:900;line-height:1;color:var(--ink)}
+.brand-name b{color:var(--brand)}
+.brand-ask{font-size:1rem;font-weight:800;color:var(--muted);white-space:nowrap}
+.brand-ask span{color:var(--brand)}
+.nav-actions{display:flex;gap:6px;align-items:center}
+.nav-btn{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-weight:800;font-size:.84rem;color:var(--ink);text-decoration:none}
+.icon-btn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1rem;display:flex;align-items:center;justify-content:center}
 
-/* Hero + search */
-.hero{padding:14px 0 2px;text-align:center}
-.hero .kicker{display:inline-flex;align-items:center;gap:8px;background:var(--tint);color:var(--brand);
-  border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:.8rem;font-weight:800}
-html.dark .hero .kicker{color:#7DD3FC}
-.hero .kicker i{width:8px;height:8px;border-radius:50%;background:#1faa6b;display:block}
-.hero h1{margin:2px 0 10px;font-size:clamp(1.6rem,4.5vw,2.2rem);font-weight:900;line-height:1.2}
-.hero h1 .z{color:var(--accent)}
-.hero p{margin:0;color:var(--muted);font-weight:600;font-size:.98rem}
-.search-card{max-width:880px;margin:0 auto;background:var(--surface);border:1px solid var(--line);
-  border-radius:22px;padding:18px;box-shadow:var(--shadow);text-align:right}
-.search-row{display:flex;gap:10px}
-.search-field{flex:1;display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);
-  border-radius:14px;padding:0 14px}
+/* 2) شريط البحث + المايك */
+.hero{padding:10px 0 0}
+.hero h1{margin:0 0 8px;font-size:1.25rem;font-weight:900;line-height:1.3;text-align:center}
+.hero h1 .z{color:var(--brand)}
+.search-card{max-width:880px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow)}
+.search-row{display:flex;gap:8px}
+.search-field{flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 10px}
 .search-field:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px var(--tint)}
-.search-field input{flex:1;border:0;background:transparent;padding:14px 0;font-family:inherit;
-  font-size:1rem;color:var(--ink);outline:none}
+.search-field input{flex:1;min-width:0;border:0;background:transparent;padding:12px 0;font-family:inherit;font-size:1rem;color:var(--ink);outline:none}
 .clear-btn{border:0;background:transparent;color:var(--muted);font-size:1rem;padding:4px;display:none}
-.search-go{background:var(--brand);color:var(--brand-ink);border:0;border-radius:14px;padding:0 30px;
-  font-weight:900;font-size:1rem}
-.search-go:active{transform:scale(.97)}
-.selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.sel label{display:block;font-size:.74rem;font-weight:800;color:var(--muted);margin:0 4px 5px}
-.sel-box{position:relative;display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 10px;min-width:0;overflow:hidden}
+.mic{display:none;flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--brand);align-items:center;justify-content:center;font-size:1rem;padding:0}
+.mic.ok{display:flex}
+.mic.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-go{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:0 20px;font-weight:900;font-size:1rem}
+.search-go:hover{background:var(--brand-hover)}
+.voice-hint{margin:6px 4px 0;font-size:.82rem;color:var(--muted);font-weight:700;min-height:0}
+.voice-hint:empty{display:none}
+
+/* 3) ٣ قوائم متسلسلة: المدينة ← المنطقة ← النوع */
+.selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.sel-box{position:relative;display:flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 8px;min-width:0;overflow:hidden}
 .sel-box:hover{border-color:var(--brand)}
-.sel-box select{flex:1;min-width:0;width:100%;appearance:none;border:0;background:transparent;padding:11px 0;font-family:inherit;font-weight:700;font-size:.88rem;color:var(--ink);outline:none;cursor:pointer;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
-.sel-box .chev{color:var(--muted);font-size:.75rem;pointer-events:none}
+.sel-box select{flex:1;min-width:0;width:100%;appearance:none;-webkit-appearance:none;border:0;background:transparent;padding:9px 0;font-family:inherit;font-weight:700;font-size:.84rem;color:var(--ink);outline:none;cursor:pointer;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.sel-box .chev{color:var(--muted);font-size:.7rem;pointer-events:none}
 
-/* Quick pills + sub filters */
-.pills{display:flex;gap:7px;overflow-x:auto;padding:16px 2px 2px;justify-content:flex-start}
-@media(min-width:640px){.pills{justify-content:center}}
-.pill{flex:0 0 auto;background:var(--surface);border:1px solid var(--line);border-radius:999px;
-  padding:6px 15px;font-weight:800;font-size:.86rem;color:var(--ink)}
-.pill.active{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
-.subchips{display:none;gap:6px;overflow-x:auto;padding:9px 2px 0}
-@media(min-width:640px){.subchips{justify-content:center}}
+/* 4) ٤ أزرار سريعة + فلاتر فرعية */
+.pills{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 0;max-width:100%}
+.pill{flex:0 0 auto;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-weight:800;font-size:.84rem;color:var(--ink)}
+.pill.active{background:var(--tint);border-color:var(--brand);color:var(--tint-ink)}
+.subchips{display:none;gap:6px;overflow-x:auto;padding:6px 2px 0;max-width:100%}
 .subchips.show{display:flex}
-.schip{flex:0 0 auto;background:transparent;border:1px solid var(--line);border-radius:999px;
-  padding:4px 12px;font-weight:700;font-size:.8rem;color:var(--muted)}
-.schip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.schip{flex:0 0 auto;background:transparent;border:1px dashed var(--line);border-radius:999px;padding:3px 11px;font-weight:700;font-size:.78rem;color:var(--muted)}
+.schip.active{background:var(--tint);border-style:solid;border-color:var(--brand);color:var(--tint-ink)}
+@media(min-width:640px){.pills,.subchips{justify-content:center}}
 
-/* Results */
-.results-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
-  margin:26px 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.results-head h2{margin:0;font-size:1.35rem;font-weight:900}
-.results-head .sub{color:var(--muted);font-size:.88rem;font-weight:600;margin-top:2px}
-.tools{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
-.toggle{display:flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);
-  border-radius:12px;padding:8px 13px;font-weight:800;font-size:.86rem;color:var(--ink)}
-.toggle .track{width:34px;height:19px;border-radius:999px;background:#c8cfc9;position:relative;transition:background .2s;flex:0 0 auto}
-.toggle .knob{position:absolute;top:2.5px;inset-inline-start:3px;width:14px;height:14px;border-radius:50%;
-  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
-.toggle.on{border-color:#1faa6b}
-.toggle.on .track{background:#1faa6b}
-.toggle.on .knob{transform:translateX(-15px)}
-.sort-box{display:flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);
-  border-radius:12px;padding:8px 13px;font-size:.86rem}
+/* 5) النتائج فوراً */
+.results-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:10px 0 8px}
+.results-head h2{margin:0;font-size:1.02rem;font-weight:900;display:inline}
+.results-head .sub{color:var(--muted);font-size:.8rem;font-weight:700;margin-inline-start:6px}
+.head-btns{display:flex;gap:6px}
+.mini{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-weight:800;font-size:.8rem;color:var(--ink)}
+.mini[hidden]{display:none}
+.tools{display:none;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.tools.show{display:flex}
+.toggle{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-weight:800;font-size:.82rem;color:var(--ink)}
+.toggle .track{width:32px;height:18px;border-radius:999px;background:#CBD5E1;position:relative;flex:none}
+.toggle .knob{position:absolute;top:2px;inset-inline-start:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.toggle.on{border-color:var(--call)}
+.toggle.on .track{background:var(--call)}
+.toggle.on .knob{transform:translateX(-14px)}
+.sort-box{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-size:.82rem}
 .sort-box span{color:var(--muted);font-weight:700}
-.sort-box select{border:0;background:transparent;font-family:inherit;font-weight:800;color:var(--ink);outline:none;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px;padding-bottom:6px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;
-  display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s}
-.card:hover{border-color:var(--brand);box-shadow:var(--shadow);transform:translateY(-2px)}
-.card-top{display:flex;align-items:flex-start;gap:12px}
-.tile{width:48px;height:48px;flex:0 0 auto;border-radius:14px;background:var(--tint);
-  display:flex;align-items:center;justify-content:center;font-size:1.4rem}
-.card:nth-child(even) .tile{background:var(--tint-2)}
-.cat-chip{display:inline-block;background:var(--tint);color:var(--brand);border-radius:999px;
-  padding:2px 10px;font-size:.74rem;font-weight:800;margin-bottom:4px}
-html.dark .cat-chip{color:#5fd3b3}
-.card h3{margin:0;font-size:1.06rem;font-weight:800;line-height:1.5}
-.badges{display:flex;flex-wrap:wrap;gap:7px}
-.badge{display:inline-flex;align-items:center;gap:5px;background:var(--surface-2);border-radius:9px;
-  padding:4px 10px;font-size:.79rem;font-weight:700;color:var(--ink)}
-.badge.open{background:#e6f6ec;color:#15803d;border-color:#bbe7c8}
-html.dark .badge.open{background:#12291a;color:#4ade80;border-color:#1e4630}
-.badge.offer{background:var(--tint);color:var(--brand)}
-html.dark .badge.open{background:#e6f6ec;color:#15803d;border-color:#bbe7c8}
-html.dark .badge.open{background:#12291a;color:#4ade80;border-color:#1e4630}
-.badge.offer{color:#5fd3b3}
-.desc{color:var(--muted);font-size:.9rem;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;
-  -webkit-box-orient:vertical;overflow:hidden}
-.card-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
-.hours{color:var(--muted);font-size:.84rem;font-weight:600;margin-bottom:11px}
-.actions{display:flex;gap:8px}
-.btn{flex:1;text-align:center;text-decoration:none;border-radius:12px;padding:10px 8px;
-  font-weight:800;font-size:.9rem;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
-.btn:active{transform:scale(.97)}
-.btn.main{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
-.btn.call{background:var(--call);border-color:var(--call);color:#fff;flex:1;text-align:center;padding:11px 16px;font-size:.95rem;transition:background-color .2s ease}
-.btn.call-x{background:var(--tint);border-color:transparent;color:var(--brand)}
-html.dark .btn.call{background:var(--call);border-color:var(--call);color:#fff;flex:1;text-align:center;padding:11px 16px;font-size:.95rem;transition:background-color .2s ease}
+.sort-box select{border:0;background:transparent;font-family:inherit;font-weight:800;color:var(--ink);outline:none}
 
-.more{display:block;margin:22px auto;padding:13px 42px;border:1px solid var(--line);border-radius:14px;
-  background:var(--surface);color:var(--ink);font-size:1.02rem;font-weight:900;box-shadow:var(--shadow)}
-.empty{text-align:center;padding:52px 18px;background:var(--surface);border:1px solid var(--line);border-radius:22px}
-.empty .ic{width:64px;height:64px;margin:0 auto 14px;border-radius:18px;background:var(--tint);
-  display:flex;align-items:center;justify-content:center;font-size:1.8rem}
-.empty h3{margin:0 0 6px;font-size:1.15rem;font-weight:900}
-.empty p{color:var(--muted);margin:0 auto 18px;max-width:420px;line-height:1.8}
-.spin{text-align:center;color:var(--muted);padding:26px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px;padding-bottom:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);min-width:0}
+.card:hover{border-color:#CBD5E1}
+.card-top{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.sponsor{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#0284C7,#0369A1);color:#fff;border-radius:12px;padding:12px 14px;margin:10px 0;font-weight:800}
+.sponsor .tag{background:rgba(255,255,255,.22);border-radius:999px;padding:2px 10px;font-size:.75rem;white-space:nowrap}
+.sponsor .disc{background:#fff;color:#0369A1;border-radius:999px;padding:2px 10px;font-size:.8rem}
+.fav-btn{margin-inline-start:auto;flex:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:1.05rem;line-height:1;cursor:pointer;color:#94A3B8}
+.fav-btn.on{color:#E11D48;border-color:#FDA4AF;background:#FFF1F2}
+.tile{width:40px;height:40px;flex:none;border-radius:12px;background:var(--tint);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.card-top > div{min-width:0}
+.cat-chip{display:inline-block;background:var(--tint);color:var(--tint-ink);border-radius:999px;padding:1px 9px;font-size:.74rem;font-weight:800;margin-bottom:3px}
+.card h3{margin:0;font-size:1.04rem;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+.card-title{color:var(--ink);text-decoration:none;background:none;border:0;padding:0;font:inherit;text-align:inherit;cursor:pointer}
+.card-title:hover,.card-title:focus-visible{color:var(--brand-hover);text-decoration:underline}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{display:inline-flex;align-items:center;gap:4px;background:var(--surface-2);border-radius:8px;padding:3px 9px;font-size:.78rem;font-weight:700;color:var(--ink)}
+.badge.open{background:var(--open-bg);color:var(--open-ink)}
+.addr{color:var(--muted);font-size:.86rem;line-height:1.6;margin:0;overflow-wrap:anywhere}
+.desc{color:var(--muted);font-size:.86rem;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.hours{color:var(--muted);font-size:.82rem;font-weight:600;margin-bottom:8px}
+.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.btn{display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;text-decoration:none;border-radius:10px;padding:8px 4px;font-weight:800;font-size:.8rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn:hover{border-color:var(--brand);color:var(--brand-hover)}
+.btn.dir{grid-column:1/-1;background:var(--brand);border-color:var(--brand);color:#fff;font-size:.95rem;padding:10px}
+.btn.dir:hover{background:var(--brand-hover);border-color:var(--brand-hover);color:#fff}
+.btn.call{background:var(--surface);border-color:var(--call);color:var(--call-hover)}
+.btn.call:hover{background:var(--open-bg);border-color:var(--call-hover);color:var(--call-hover)}
+.btn.main{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.main:hover{background:var(--brand-hover);color:#fff}
+.no-phone{color:var(--muted);font-size:.8rem;font-weight:700;grid-column:1/-1;text-align:center;padding:4px 0}
 
-/* Sections below results */
-section.block{background:var(--surface);border:1px solid var(--line);border-radius:22px;
-  padding:22px;margin:28px 0;box-shadow:var(--shadow)}
-section.block h2{margin:0 0 8px;font-size:1.35rem;font-weight:900}
-.tag{display:inline-block;background:var(--tint-2);color:var(--accent);border-radius:999px;
-  padding:3px 12px;font-size:.82rem;font-weight:800;margin-bottom:10px}
-.meta{color:var(--muted);line-height:1.85;font-size:.94rem}
-.offer{border:1px dashed var(--accent);border-radius:14px;padding:14px;margin:10px 0}
-.disc{color:var(--accent);font-weight:900}
-form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
-form.add label{font-size:.9rem;font-weight:800;display:flex;flex-direction:column;gap:6px}
-form.add input,form.add select,form.add textarea{padding:11px;border:1px solid var(--line);border-radius:11px;
-  font-size:1rem;font-family:inherit;background:var(--bg);color:var(--ink)}
+.more{display:block;margin:18px auto;padding:11px 36px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-size:1rem;font-weight:900}
+.empty{text-align:center;padding:36px 16px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.empty h3{margin:0 0 6px;font-size:1.1rem;font-weight:900}
+.empty p{color:var(--muted);margin:0 auto 14px;max-width:420px;line-height:1.8}
+.spin{text-align:center;color:var(--muted);padding:22px;font-weight:800}
+
+/* تحت النتائج بس */
+section.block{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin:24px 0;box-shadow:var(--shadow)}
+section.block h2{margin:0 0 8px;font-size:1.25rem;font-weight:900}
+.meta{color:var(--muted);line-height:1.85;font-size:.92rem;margin:4px 0}
+.offer{border:1px dashed var(--brand);border-radius:12px;padding:12px;margin:10px 0}
+.disc{color:var(--tint-ink);font-weight:900}
+.rule{background:var(--surface-2);border-radius:12px;padding:10px 12px;margin-top:10px}
+.rule b{color:var(--ink)}
+form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+form.add label{font-size:.88rem;font-weight:800;display:flex;flex-direction:column;gap:6px}
+form.add input,form.add select,form.add textarea{padding:10px;border:1px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit;background:var(--bg);color:var(--ink)}
 form.add .full{grid-column:1/-1}
-form.add button{grid-column:1/-1;padding:14px;border:0;border-radius:13px;background:var(--brand);
-  color:var(--brand-ink);font-size:1.05rem;font-weight:900}
-.ok{background:var(--tint);border:1px solid var(--line);color:var(--brand);border-radius:12px;
-  padding:12px;margin-top:12px;display:none;font-weight:800}
-html.dark .ok{color:#5fd3b3}
-footer{border-top:1px solid var(--line);background:var(--surface);padding:30px 16px 40px;text-align:center;margin-top:34px}
-footer .fname{font-family:"Plus Jakarta Sans",Tajawal,sans-serif;font-size:1.4rem;font-weight:800}
-footer .fname b{color:var(--accent)}
-footer p{color:var(--muted);font-size:.9rem;line-height:1.9;margin:6px 0 0}
+form.add .check{flex-direction:row;align-items:flex-start;gap:8px;font-weight:700;color:var(--muted)}
+form.add button[type=submit]{grid-column:1/-1;padding:13px;border:0;border-radius:12px;background:var(--brand);color:#fff;font-size:1.02rem;font-weight:900}
+form.add button[type=submit]:hover{background:var(--brand-hover)}
+form.add button[disabled]{opacity:.6}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ferr{grid-column:1/-1;color:#B91C1C;font-weight:800;font-size:.88rem;min-height:1.2em}
+.ok{background:var(--tint);border:1px solid var(--line);color:var(--tint-ink);border-radius:12px;padding:12px;margin-top:12px;font-weight:800}
+.ok[hidden]{display:none}
+footer{border-top:1px solid var(--line);background:var(--surface);padding:24px 16px 34px;text-align:center;margin-top:30px}
+footer .fname{font-size:1.3rem;font-weight:900}
+footer .fname b{color:var(--brand)}
+footer p{color:var(--muted);font-size:.88rem;line-height:1.9;margin:6px 0 0}
+footer a{color:var(--tint-ink);font-weight:800}
 
-/* Modal + toast */
-.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:14px;
-  background:rgba(10,18,15,.62);backdrop-filter:blur(3px);overflow-y:auto}
+/* التفاصيل */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(15,23,42,.6);overflow-y:auto}
 .modal.open{display:flex}
-.modal-box{background:var(--surface);color:var(--ink);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;
-  border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.3)}
-.modal-head{background:var(--brand);color:#fff;padding:22px;position:relative}
-.modal-close{position:absolute;top:16px;inset-inline-end:16px;width:36px;height:36px;border:0;border-radius:50%;
-  background:rgba(255,255,255,.16);color:#fff;font-size:1rem}
-.modal-head .tile{background:rgba(255,255,255,.16)}
-.modal-head h3{margin:10px 0 2px;font-size:1.35rem;font-weight:900;line-height:1.45}
-.modal-head .mcat{font-weight:700;opacity:.88;font-size:.9rem}
-.modal-body{padding:20px 22px 22px}
-.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;
-  background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}
-.info-grid .k{color:var(--muted);font-size:.78rem;font-weight:700;display:block;margin-bottom:3px}
-.info-grid .v{font-weight:800;font-size:.94rem}
-.modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:60;display:none;align-items:center;
-  gap:10px;background:var(--ink);color:var(--bg);font-weight:800;font-size:.9rem;border-radius:14px;
-  padding:12px 20px;box-shadow:0 16px 40px rgba(0,0,0,.3)}
-.toast.show{display:flex}
-.toast i{width:9px;height:9px;border-radius:50%;background:#2fd08c;display:block}
+.modal-box{background:var(--surface);color:var(--ink);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:20px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.modal-head{background:var(--brand);color:#fff;padding:18px;position:relative}
+.modal-close{position:absolute;top:12px;inset-inline-end:12px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-size:1rem}
+.modal-head h3{margin:6px 0 2px;font-size:1.25rem;font-weight:900;line-height:1.45;padding-inline-end:40px}
+.modal-head .mcat{font-weight:700;opacity:.92;font-size:.88rem}
+.modal-body{padding:16px 18px 18px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
+.info-grid .k{color:var(--muted);font-size:.76rem;font-weight:700;display:block;margin-bottom:3px}
+.info-grid .v{font-weight:800;font-size:.92rem;overflow-wrap:anywhere}
+.modal-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.modal-actions .btn{font-size:.88rem;padding:10px 6px}
+.src,.report{color:var(--muted);font-size:.82rem;margin:12px 0 0;line-height:1.7}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:60;display:none;background:var(--ink);color:var(--bg);font-weight:800;font-size:.88rem;border-radius:12px;padding:11px 18px;box-shadow:0 16px 40px rgba(0,0,0,.3);max-width:92vw}
+.toast.show{display:block}
+.consent-bar{position:fixed;inset-inline:10px;bottom:10px;z-index:70;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.18);padding:12px 14px;display:none;gap:8px;align-items:center;flex-wrap:wrap;max-width:620px;margin-inline:auto;font-size:.88rem}
+.consent-bar.show{display:flex}
+.consent-bar p{flex:1 1 240px;margin:0;color:var(--muted)}
+.consent-bar button{border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:800;background:var(--surface);color:var(--ink)}
+.consent-bar .cy{background:var(--brand);border-color:var(--brand);color:#fff}
 @media(max-width:640px){
-  .selects{gap:6px}
-  .sel-box{padding:0 7px;gap:4px}
-  .sel-box select{font-size:.8rem;padding:10px 0}
-  .search-go{padding:0 20px}
-  .brand-tag{display:none}
+  .brand-ask{display:none}
   .nav-btn span.lbl{display:none}
+  .search-go{padding:0 14px}
+  .sel-box{padding:0 6px}
+  .sel-box select{font-size:.78rem}
 }
-.search-go:hover,.pill.active:hover,.schip.active:hover,.btn.main:hover{background:var(--brand-hover)}
-.btn.call:hover{background:var(--call-hover);border-color:var(--call-hover)}
-a:hover{color:var(--brand-hover)}
-html,body{overflow-x:hidden;max-width:100%}
-*,*::before,*::after{box-sizing:border-box}
-.wrap{max-width:100%}
-.pills,.subchips{max-width:100%;overflow-x:auto}
-img,select,input,textarea{max-width:100%}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#" id="logoHome">
-      <span class="brand-mark">⚡</span>
+    <a class="brand" href="./" id="logoHome" aria-label="yalla — الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">⚡</span>
       <span class="brand-name">yalla<b>.</b></span>
     </a>
     <div class="nav-actions">
       <button class="icon-btn" id="themeBtn" type="button" aria-label="الوضع الليلي">🌙</button>
       <a class="nav-btn" href="#offersBlock">🎁 <span class="lbl">العروض</span></a>
-      <a class="nav-btn solid" href="#addBlock">＋ <span class="lbl">أضف محلك</span></a>
+      <a class="nav-btn" href="#addBlock">＋ <span class="lbl">أضف نشاطك</span></a>
     </div>
   </div>
 </header>
 
-<div class="wrap">
+<main class="wrap">
   <div class="hero">
-    <h1>اسأل <span class="z">زوزو</span><span id="heroCity" hidden>طنطا</span></h1>
-
-    <div class="search-card">
+    <h1>اسأل <span class="z">زوزو</span></h1>
+    <form class="search-card" id="searchForm" role="search" action="./" method="get">
       <div class="search-row">
         <div class="search-field">
-          <span>🔎</span>
-          <input type="search" id="q" placeholder="ابحث بالاسم أو النشاط…">
-          <button class="clear-btn" id="clearQ" type="button" aria-label="مسح">✕</button>
+          <span aria-hidden="true">🔎</span>
+          <label class="sr-only" for="q">ابحث في yalla — اسأل زوزو</label>
+          <input type="search" id="q" name="q" placeholder="بتدور على إيه؟ اسم، نشاط، أو رقم تليفون" autocomplete="off" maxlength="80">
+          <button class="clear-btn" id="clearQ" type="button" aria-label="مسح البحث">✕</button>
+          <button class="mic" id="micBtn" type="button" aria-label="كلم زوزو — بحث بالصوت" aria-pressed="false" title="كلم زوزو">🎙️</button>
         </div>
-        <button class="search-go" id="searchGo" type="button">ابحث</button>
+        <button class="search-go" id="searchGo" type="submit">ابحث</button>
       </div>
+      <p class="voice-hint" id="voiceHint" aria-live="polite"></p>
       <div class="selects">
-        <div class="sel">
-          <div class="sel-box"><span>🏙️</span><select id="citySel" aria-label="المدينة"></select><span class="chev">▾</span></div>
-        </div>
-        <div class="sel">
-          <div class="sel-box"><span>📍</span><select id="areaSel" aria-label="المنطقة"><option value="">كل المناطق</option></select><span class="chev">▾</span></div>
-        </div>
-        <div class="sel">
-          <div class="sel-box"><span>🏷️</span><select id="catSel" aria-label="نوع النشاط"><option value="">كل الأنواع</option></select><span class="chev">▾</span></div>
-        </div>
+        <div class="sel-box"><span aria-hidden="true">🏙️</span><select id="citySel" aria-label="المدينة"></select><span class="chev" aria-hidden="true">▾</span></div>
+        <div class="sel-box"><span aria-hidden="true">📍</span><select id="areaSel" aria-label="المنطقة"><option value="">كل المناطق</option></select><span class="chev" aria-hidden="true">▾</span></div>
+        <div class="sel-box"><span aria-hidden="true">🏷️</span><select id="catSel" aria-label="نوع النشاط"><option value="">كل الأنواع</option></select><span class="chev" aria-hidden="true">▾</span></div>
       </div>
-    </div>
+    </form>
 
-    <div class="pills no-scrollbar" id="quick">
-      <button type="button" class="pill" data-quick="restaurants">🍽️ مطاعم</button>
-      <button type="button" class="pill" data-quick="cafes">☕ كافيهات</button>
-      <button type="button" class="pill" data-quick="outings">🎡 خروجات</button>
-      <button type="button" class="pill" data-quick="beauty">✂️ تجميل</button>
+    <div class="pills no-scrollbar" id="quick" role="group" aria-label="أقسام سريعة">
+      <button type="button" class="pill" data-quick="restaurants" aria-pressed="false">🍽️ مطاعم</button>
+      <button type="button" class="pill" data-quick="cafes" aria-pressed="false">☕ كافيهات</button>
+      <button type="button" class="pill" data-quick="outings" aria-pressed="false">🎡 خروجات</button>
+      <button type="button" class="pill" data-quick="beauty" aria-pressed="false">✂️ تجميل</button>
     </div>
-    <div class="subchips no-scrollbar" id="subchips"></div>
+    <div class="subchips no-scrollbar" id="subchips" role="group" aria-label="فلاتر فرعية"></div>
   </div>
 
   <div class="results-head" id="resultsHead">
-    <div>
-      <h2 id="resultsTitle">طنطا</h2>
-      <div class="sub" id="count"></div>
+    <div><h2 id="resultsTitle">طنطا</h2><span class="sub" id="count" role="status"></span></div>
+    <div class="head-btns">
+      <button type="button" class="mini" id="clearFilters" hidden>امسح الفلاتر ✕</button>
+      <button type="button" class="mini" id="toolsBtn" aria-expanded="false" aria-controls="tools">⚙️ ترتيب</button>
     </div>
-    <div class="tools">
-      <button type="button" class="toggle" id="phoneToggle" aria-pressed="false">
-        <span class="track"><span class="knob"></span></span>📞 برقم تليفون فقط
-      </button>
-      <button type="button" class="toggle" id="openToggle" aria-pressed="false">
-        <span class="track"><span class="knob"></span></span>🟢 مفتوح الآن
-      </button>
-      <div class="sort-box">
-        <span>ترتيب:</span>
-        <select id="sortSel">
-          <option value="name">الأبجدي</option>
-          <option value="phone">برقم تليفون أولاً</option>
-          <option value="recent">الأحدث تحققاً</option>
-        </select>
-      </div>
+  </div>
+  <div class="tools" id="tools">
+    <button type="button" class="toggle" id="phoneToggle" aria-pressed="false"><span class="track"><span class="knob"></span></span>📞 برقم تليفون بس</button>
+    <button type="button" class="toggle" id="openToggle" aria-pressed="false"><span class="track"><span class="knob"></span></span>🟢 مفتوح الآن</button>
+    <button type="button" class="toggle" id="favToggle" aria-pressed="false"><span class="track"><span class="knob"></span></span>❤️ المفضلة بس</button>
+    <div class="sort-box">
+      <span>ترتيب:</span>
+      <select id="sortSel" aria-label="الترتيب">
+        <option value="name">الأبجدي</option>
+        <option value="phone">برقم تليفون أولاً</option>
+        <option value="recent">الأحدث تحققاً</option>
+      </select>
     </div>
   </div>
 
+  <div class="sponsor" id="sponsorBanner" hidden></div>
   <div class="grid" id="grid"></div>
   <div class="spin" id="spin" hidden>اسأل زوزو… بنجهّز الأنشطة</div>
   <div class="empty" id="empty" hidden>
-    <div class="ic">🔍</div>
-    <h3>لا توجد نتائج مطابقة لبحثك</h3>
-    <p>جرّب «كل المناطق» أو «كل الأنواع» أو امسح نص البحث لعرض جميع الأنشطة المتاحة.</p>
-    <button class="btn main" id="resetBtn" type="button" style="flex:none;padding:11px 28px">إعادة ضبط الفلاتر</button>
+    <h3>زوزو ملقاش حاجة مطابقة</h3>
+    <p>جرّب «كل المناطق» أو «كل الأنواع» أو امسح نص البحث.</p>
+    <button class="btn main" id="resetBtn" type="button" style="display:inline-flex;padding:10px 26px">امسح الفلاتر</button>
   </div>
-  <button class="more" id="more" hidden>عرض المزيد</button>
+  <button class="more" id="more" type="button" hidden>عرض المزيد</button>
 
-  <section class="block" id="offersBlock">
-    <h2>العروض</h2>
-    <div id="offers"><p class="meta">أول العروض قريباً — تابعنا.</p></div>
-    <p class="meta">عروض حقيقية بس — أي خصم وهمي بيتمسح وصاحبه بيتحذر.</p>
-  </section>
-
-  <section class="block" id="addBlock">
-    <h2>أضف محلك</h2>
-    <p class="meta">أول 3 شهور مجاناً بعرض حقيقي (خصم 10% أو توصيل مجاني).</p>
-    <form class="add" id="addForm">
-      <label>اسم المحل *<input name="business_name" required></label>
-      <label>المدينة<select name="city" id="formCity"></select></label>
-      <label>القسم<input name="main_category" placeholder="مطاعم / مقاهي / صحة…"></label>
-      <label>النشاط بالتفصيل<input name="sub_category"></label>
-      <label>العنوان<input name="address"></label>
-      <label>المنطقة / الشارع<input name="area"></label>
-      <label>رقم التليفون<input name="phone" inputmode="tel" placeholder="01xxxxxxxxx"></label>
-      <label>مواعيد العمل<input name="working_hours"></label>
-      <label class="full">عرضك في «إلحق الفرصة»<input name="offer_text" placeholder="مثال: خصم 10% لأي حد ييجي من الموقع"></label>
-      <label class="full">نبذة عن المحل<textarea name="description" rows="2"></textarea></label>
-      <button type="submit">ابعت طلب الإضافة</button>
+  <section class="block" id="offersBlock" aria-labelledby="offersH">
+    <h2 id="offersH">العروض</h2>
+    <div id="offers"><p class="meta">أول العروض قريباً.</p></div>
+    <div class="rule">
+      <p class="meta"><b>قاعدة «احذر»:</b> العرض لازم يكون حقيقي. أول مرة عرض وهمي بيتشال والمحل بياخد تحذير، ولو اتكرر المحل بيتحط في قائمة «احذر» أو بيتشال من الموقع.</p>
+    </div>
+    <form class="add" id="leadForm" hidden novalidate>
+      <p class="meta full">سيب رقمك وأول ما ينزل عرض حقيقي في مدينتك هيوصلك على واتساب.</p>
+      <div class="hp" aria-hidden="true"><label>Website<input type="text" id="leadWeb" tabindex="-1" autocomplete="off"></label></div>
+      <label>رقم الموبايل (واتساب) *<input type="tel" id="leadPhone" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" maxlength="16"></label>
+      <label>الاسم (اختياري)<input type="text" id="leadName" maxlength="40"></label>
+      <label class="check full"><input type="checkbox" id="leadOk"> موافق إن yalla تبعتلي عروض على الرقم ده. الرقم مش هيتشارك مع أي حد.</label>
+      <div class="ferr" id="leadErr" role="alert"></div>
+      <button type="submit" id="leadSub">ابعتلي العروض</button>
     </form>
-    <div class="ok" id="addOk">وصلنا طلبك ✅ هنراجعه وننشر محلك قريب. اسأل زوزو دايماً!</div>
+    <div class="ok" id="leadDone" hidden role="status"></div>
   </section>
-</div>
+
+  <section class="block" id="addBlock" aria-labelledby="addH">
+    <h2 id="addH">أضف نشاطك</h2>
+    <p class="meta">أول 3 شهور مجاناً بعرض حقيقي (خصم 10% أو توصيل مجاني).</p>
+    <form class="add" id="addForm" novalidate>
+      <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website_hp" id="bizWeb" tabindex="-1" autocomplete="off"></label></div>
+      <label>اسم النشاط *<input name="business_name" maxlength="80" required></label>
+      <label>المدينة *<select name="city" id="formCity"></select></label>
+      <label>القسم<input name="main_category" maxlength="40" placeholder="مطاعم / مقاهي / صحة…"></label>
+      <label>النشاط بالتفصيل<input name="sub_category" maxlength="60"></label>
+      <label>العنوان بالتفصيل *<input name="address" maxlength="160" placeholder="الشارع، أقرب علامة مميزة"></label>
+      <label>المنطقة / الشارع<input name="area" maxlength="60"></label>
+      <label>رقم التليفون *<input name="phone" inputmode="tel" maxlength="16" placeholder="01xxxxxxxxx"></label>
+      <label>مواعيد العمل<input name="working_hours" maxlength="60"></label>
+      <label class="full">عرضك في «إلحق الفرصة»<input name="offer_text" maxlength="160" placeholder="مثال: خصم 10% لأي حد ييجي من الموقع"></label>
+      <label class="full">نبذة عن النشاط<textarea name="description" rows="2" maxlength="300"></textarea></label>
+      <label class="check full"><input type="checkbox" id="bizOk"> أنا صاحب النشاط أو مفوَّض منه، والبيانات دي صحيحة.</label>
+      <div class="ferr" id="bizErr" role="alert"></div>
+      <button type="submit" id="bizSub">ابعت النشاط للمراجعة</button>
+    </form>
+    <div class="ok" id="addOk" hidden role="status"></div>
+  </section>
+</main>
 
 <footer>
   <div class="fname">yalla<b>.</b></div>
-  <p>اسأل زوزو</p>
+  <p>اسأل زوزو — دليلك لأي محل أو خدمة في مدينتك.</p>
+  <p>البيانات من الصفحات المنشورة للأنشطة. النشاط اللي من غير رقم يعني الرقم مش منشور في مصدره — مش بنخترع أرقام.</p>
+  <p>تواصل معانا: <a href="mailto:ask.zozo.yalla@gmail.com">ask.zozo.yalla@gmail.com</a></p>
+  <p>أدوات الإحصائيات (لو اتفعّلت) مش بتشتغل غير بعد موافقتك.</p>
 </footer>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true">
-  <div class="modal-box rise">
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
+  <div class="modal-box">
     <div class="modal-head">
       <button class="modal-close" id="modalClose" type="button" aria-label="إغلاق">✕</button>
-      <div class="tile" id="mIcon">📍</div>
+      <div class="tile" id="mIcon" aria-hidden="true">📍</div>
       <h3 id="mName"></h3>
       <div class="mcat" id="mCat"></div>
     </div>
@@ -344,13 +440,21 @@ img,select,input,textarea{max-width:100%}
       <p class="meta" id="mDesc"></p>
       <div class="info-grid" id="mInfo"></div>
       <div class="modal-actions" id="mActions"></div>
+      <p class="src" id="mSrc" hidden></p>
+      <p class="report" id="mReport"></p>
     </div>
   </div>
 </div>
 
-<div class="toast" id="toast"><i></i><span id="toastMsg"></span></div>
-
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="consent-bar" id="consentBar" role="region" aria-label="الموافقة على الإحصائيات">
+  <p>بنستخدم أدوات إحصائيات (Google وMeta وMicrosoft) علشان نحسّن الموقع. توافق؟</p>
+  <button type="button" class="cy" id="consentYes">موافق</button><button type="button" id="consentNo">لأ، شكرًا</button>
+</div>
 <script>
+"use strict";
+const SITE_URL = "https://a7md3linext-oss.github.io/arouh-ezay";
+const OWNER_EMAIL = "ask.zozo.yalla@gmail.com";
 const SUPABASE_URL = "https://uaphqlpwkveybzwhboib.supabase.co";
 const ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVhcGhxbHB3a3ZleWJ6d2hib2liIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwNzQ5NDYsImV4cCI6MjExMjY1MDk0Nn0.bu4qENU4Hsepr0ApwwLLR4wogs2HK5soe--cm8hZ9-M";
 const CITIES = ["طنطا","المنصورة","كفر الشيخ","المحلة الكبرى","الإسكندرية","الشروق","العبور","بورسعيد","مرسى مطروح","جمصة","رأس البر"];
@@ -359,65 +463,143 @@ const QUICK = { restaurants:"مطاعم", cafes:"مقاهي", outings:"ترفي�
 const ICONS = { "مطاعم":"🍽️","مقاهي":"☕","صحة":"🩺","تجميل":"✂️","ترفيه":"🎡","ملابس":"👕",
   "تسوق":"🛍️","حلويات":"🍰","فنادق":"🏨","تعليم وتدريب":"🎓","سيارات":"🚗","رياضة":"🏋️",
   "أثاث ومفروشات":"🛋️","خدمات":"🛠️","مكتبات":"📚","سوبر ماركت":"🛒" };
-let city = CITIES[0], quick = "", sub = "", phoneOnly = false, openNow = false, sortBy = "name";
-let offset = 0, total = 0, loading = false, currentRows = [];
+/* لينكات v4.x القديمة اللي بيانات منطقتها اتعدلت في Supabase بعد كده: المعرّف القديم ← id في جدول businesses */
+const LEGACY_ALIASES = {"رأس البر~1oyr2rp":11742,"رأس البر~l2ief2":11752,"رأس البر~gpvz6h":11753,"رأس البر~cdr0w6":11754,"رأس البر~1u66wcg":11755,"رأس البر~1lvb3vc":11756,"رأس البر~1aquf8p":11795,"رأس البر~eibhgf":11796,"رأس البر~10kcf8d":11797,"رأس البر~191995h":11800,"رأس البر~mmajnw":11806,"رأس البر~1t729lg":11807,"رأس البر~1gp0ocr":11809,"رأس البر~128qa10":11812,"رأس البر~1g09i87":11947,"رأس البر~1bymuao":11948,"رأس البر~rsuv7z":11954,"رأس البر~cfuebn":11955,"رأس البر~1jn0dlc":11960,"رأس البر~1b0otkt":11968,"رأس البر~2c0svs":11969,"رأس البر~slhiw8":11970,"رأس البر~1fnk17s":11972,"رأس البر~1223vn6":11973,"رأس البر~8cuuw0":11974,"رأس البر~1otlfi7":11975,"رأس البر~1v2g6x9":11976,"رأس البر~1pd6gku":11979};
+
+let city = CITIES[0], quick = "", sub = "", subKw = null, phoneOnly = false, openNow = false, favOnly = false, sortBy = "name";
+/* المفضلة: بتتخزن على جهاز الزائر بس (localStorage)، مفيش حسابات ولا إرسال لحد */
+const FAVS = new Set((() => { try { return JSON.parse(localStorage.getItem("yalla_favs") || "[]"); } catch(e) { return []; } })());
+function favKeyOf(b){ return b.city + "~" + stableKey(b); }
+function saveFavs(){ try { localStorage.setItem("yalla_favs", JSON.stringify([...FAVS])); } catch(e) {} }
+let offset = 0, total = 0, loading = false, currentRows = [], reqSeq = 0;
 
 const $ = id => document.getElementById(id);
 const headers = { apikey: ANON_KEY, Authorization: "Bearer " + ANON_KEY };
 const esc = s => (s ?? "").toString().replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const cleanPhone = p => (p || "").replace(/[^\d+]/g, "");
-const isMobile = p => /^01\d{9}$/.test(cleanPhone(p));
 const icon = b => ICONS[b.main_category] || "📍";
+const toLatinDigits = s => String(s || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+/* لينك خارجي يتعرض بس لو http/https — أي javascript: أو data: بيتشال */
+function safeUrl(u){ u = String(u || "").trim(); return /^https?:\/\/[^\s"'<>]+$/i.test(u) ? u : ""; }
+function areaLabelOf(b){ return (b.area || "").replace(new RegExp("^" + (b.city || "") + "\\s*—\\s*"), "").trim(); }
 
+/* ===== تنقية نص البحث (نفس الدالة لشريط البحث ولـ ?q= وللصوت) ===== */
+function sanitizeQuery(s){
+  return String(s || "").normalize("NFC")
+    .replace(/[\u0000-\u001F\u007F]/g, " ")
+    .replace(/[,()*%\\:;"'`<>{}\[\]|^~=&#?!$]/g, " ")
+    .replace(/\s+/g, " ").trim().slice(0, 80);
+}
+/* حروف عربية بتتكتب أكتر من شكل ← حرف «_» في LIKE (أي حرف واحد) */
+function likeTerm(t){ return t.replace(/[اأإآ]/g, "_").replace(/[ةه]/g, "_").replace(/[ىي]/g, "_"); }
+/* بحث التليفون: 010… أو ٠١٠… أو +20… أو جزء من الرقم */
+function phoneCore(token){
+  let d = toLatinDigits(token).replace(/[\s\-+()]/g, "");
+  if (!/^\d{4,}$/.test(d)) return "";
+  if (d.startsWith("0020")) d = d.slice(4);
+  else if (d.startsWith("20") && d.length >= 11) d = d.slice(2);
+  else if (d.startsWith("0")) d = d.slice(1);
+  return d.length >= 3 ? d : "";
+}
+
+/* ===== المعرّف الثابت: من الاسم + العنوان + المنطقة + المدينة (نفس خوارزمية v4.x علشان اللينكات القديمة) ===== */
+function norm(s){
+  return String(s || "").toLowerCase()
+    .replace(/[\u064B-\u0670\u065F]/g, "")
+    .replace(/[إأآا]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي")
+    .replace(/ـ/g, "").replace(/[٠-٩]/g, c => "٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[۰-۹]/g, c => "۰۱۲۳۴۵۶۷۸۹".indexOf(c)).trim();
+}
+function stableKey(b){
+  const s = norm([b.business_name, b.address || "", areaLabelOf(b), b.city].join("|"));
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return (h >>> 0).toString(36);
+}
+const cityKeyCache = {};
+async function cityKeys(c){
+  if (cityKeyCache[c]) return cityKeyCache[c];
+  let rows = [], off = 0;
+  for (;;) {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/businesses?select=id,business_name,address,area,city&city=eq.${encodeURIComponent(c)}&order=id.asc&limit=1000&offset=${off}`, {headers});
+    if (!r.ok) throw new Error("http " + r.status);
+    const part = await r.json(); rows = rows.concat(part); off += part.length;
+    if (part.length < 1000) break;
+  }
+  const seen = {}, byKey = {}, byId = {};
+  rows.forEach(b => {
+    let k = stableKey(b);
+    if (seen[k]) { seen[k]++; k = k + "-" + seen[k]; } else seen[k] = 1;
+    byKey[k] = b.id; byId[b.id] = k;
+  });
+  return (cityKeyCache[c] = { rows, byKey, byId });
+}
+async function exactKey(b){
+  try { const ck = await cityKeys(b.city); return b.city + "~" + (ck.byId[b.id] || stableKey(b)); }
+  catch(e) { return b.city + "~" + stableKey(b); }
+}
+const shareHash = id => "#n=" + encodeURIComponent(id);
+
+/* ===== «مفتوح الآن» بس — ومن غير أي «مغلق». المواعيد اللي مش واضحة = مفيش شارة ===== */
+function cairoNowMin(){
+  try {
+    const p = new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+    let h = 0, m = 0; p.forEach(x => { if (x.type === "hour") h = +x.value % 24; if (x.type === "minute") m = +x.value; });
+    return h * 60 + m;
+  } catch(e) { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+}
+function parseHours(raw){
+  let s = toLatinDigits(raw).trim();
+  if (!s) return null;
+  if (/^(مفتوح\s*)?(24\s*ساع\S*|على مدار الساعة|24\/7|24h|open 24 hours)$/i.test(s)) return {always:true};
+  s = s.replace(/\bdaily\b/ig, " ").replace(/\b(AM)\b/ig, "ص").replace(/\b(PM)\b/ig, "م");
+  if (/(جمع|سبت|أحد|احد|اثنين|إثنين|ثلاث|أربع|اربع|خميس|عدا|ماعدا|إجاز|اجاز|رمضان|فترة|،|,|\/|و\s*من|mon|tue|wed|thu|fri|sat|sun)/i.test(s)) return null;
+  const t = s.replace(/يومي[اًّ]*ا?|يوميًا|يومياً|يوميا|من|حتى|لحد|إلى|الى/g, " ").replace(/\s+/g, " ").trim();
+  const m24 = t.match(/^(\d{1,2})[:.](\d{2})\s*[–\-—]\s*(\d{1,2})[:.](\d{2})$/);
+  if (m24) { if (+m24[1] > 23 || +m24[3] > 24) return null; const a = +m24[1]*60 + +m24[2], b = (+m24[3]%24)*60 + +m24[4]; return a === b ? null : {from:a, to:b}; }
+  const re = /^(\d{1,2})(?:[:.](\d{2}))?\s*(ص|م|صباحا|صباحًا|مساء|مساءً|مساءا|ظهرا|ظهرًا|منتصف الليل)\s*[–\-—]\s*(\d{1,2})(?:[:.](\d{2}))?\s*(ص|م|صباحا|صباحًا|مساء|مساءً|مساءا|ظهرا|ظهرًا|منتصف الليل)$/;
+  const m = t.match(re); if (!m) return null;
+  const mer = x => /^(ص|صباح)/.test(x) ? "am" : (/منتصف/.test(x) ? "mid" : (/^ظهر/.test(x) ? "noon" : "pm"));
+  function toMin(h, mm, k, isEnd, startMer){
+    h = +h; mm = +(mm || 0); if (h < 1 || h > 12 || mm > 59) return null;
+    if (k === "mid") return h === 12 ? 0 : null;
+    if (k === "noon") return h === 12 ? 720 + mm : (h < 6 ? (h + 12) * 60 + mm : null);
+    if (k === "am") return (h === 12 ? 0 : h) * 60 + mm;
+    if (h === 12) { if (isEnd && startMer === "am") return null; return isEnd ? 0 : 720 + mm; }
+    return (h + 12) * 60 + mm;
+  }
+  const k1 = mer(m[3]), k2 = mer(m[6]);
+  const a = toMin(m[1], m[2], k1, false), b = toMin(m[4], m[5], k2, true, k1);
+  if (a === null || b === null || a === b) return null;
+  return {from:a, to:b};
+}
+/* بترجع true بس لما المواعيد المنشورة تقول إنه مفتوح دلوقتي. غير كده: null (مفيش شارة خالص) */
+function isOpenNow(raw){
+  const h = parseHours(raw); if (!h) return null;
+  if (h.always) return true;
+  const n = cairoNowMin();
+  const open = h.from < h.to ? (n >= h.from && n < h.to) : (n >= h.from || n < h.to);
+  return open ? true : null;
+}
+window.__yallaParseHours = parseHours;
+
+/* ===== التليفون والأزرار ===== */
+function firstPhone(p){ return String(p || "").split(/[\/,،;|]|\s[-–]\s|\sو\s/)[0]; }
+function telOf(p){ return toLatinDigits(firstPhone(p)).replace(/[^0-9+]/g, ""); }
+function waNumber(p){
+  const d = toLatinDigits(firstPhone(p)).replace(/\D/g, "");
+  if (/^201[0125]\d{8}$/.test(d)) return d;
+  return /^01[0125]\d{8}$/.test(d) ? "20" + d.slice(1) : "";
+}
+function mapsUrl(b){
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent([b.business_name, b.address || areaLabelOf(b), b.city].filter(Boolean).join(" "));
+}
 function toast(msg){
-  $("toastMsg").textContent = msg;
-  $("toast").classList.add("show");
-  setTimeout(() => $("toast").classList.remove("show"), 3200);
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 3000);
 }
-
-function actionButtons(b, mainLabel){
-  const btns = [`<button type="button" class="btn main" data-details>التفاصيل</button>`];
-  if (b.phone) btns.push(`<a class="btn call" href="tel:${esc(cleanPhone(b.phone))}" onclick="event.stopPropagation()">📞 اتصال</a>`);
-  if (b.phone) btns.push(`<button type="button" class="btn" onclick="copyPhone('${esc(cleanPhone(b.phone))}', event)" title="نسخ الرقم">📋 نسخ الرقم</button>`);
-  if (isMobile(b.phone)) btns.push(`<a class="btn" href="https://wa.me/2${esc(cleanPhone(b.phone))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">واتساب</a>`);
-  const q = encodeURIComponent([b.business_name, b.area, b.city].filter(Boolean).join(" "));
-  btns.push(`<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener" onclick="event.stopPropagation()">الاتجاهات</a>`);
-  return btns.join("");
-}
-
-function parseHours(h){
-  if (!h) return null;
-  const t = String(h).trim();
-  if (/24\s*(ساعة|h)|على مدار الساعة/.test(t)) return {open:0, close:24};
-  const norm = t.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
-  const m = norm.match(/(\d{1,2})(?::(\d{2}))?\s*(ص|م|AM|PM|am|pm)?\s*[\-–—إلى]+\s*(\d{1,2})(?::(\d{2}))?\s*(ص|م|AM|PM|am|pm)?/);
-  if (!m) return null;
-  const conv = (hh, mm, ap, isEnd) => {
-    hh = parseInt(hh, 10); mm = parseInt(mm || "0", 10);
-    const pm = ap && /^(م|PM|pm)$/.test(ap), am = ap && /^(ص|AM|am)$/.test(ap);
-    if (pm && hh < 12) hh += 12;
-    if (pm && hh === 12 && isEnd) hh = 24;
-    if (am && hh === 12) hh = isEnd ? 24 : 0;
-    return hh + mm / 60;
-  };
-  let open = conv(m[1], m[2], m[3], false), close = conv(m[4], m[5], m[6], true);
-  if (close <= open) close += 24;
-  return {open, close};
-}
-function isOpenNow(h){
-  const p = parseHours(h);
-  if (!p) return null;
-  const now = new Date();
-  let cur = now.getHours() + now.getMinutes() / 60;
-  if (cur < p.open && p.close > 24) cur += 24;
-  return cur >= p.open && cur < p.close;
-}
-function copyPhone(phone, ev){
-  if (ev) ev.stopPropagation();
-  const done = () => toast("تم نسخ الرقم: " + phone);
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(phone).then(done).catch(() => fallbackCopy(phone, done));
-  } else fallbackCopy(phone, done);
+function copyText(text){
+  const done = () => toast("تم نسخ الرقم: " + text);
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  else fallbackCopy(text, done);
 }
 function fallbackCopy(text, done){
   const ta = document.createElement("textarea");
@@ -426,64 +608,123 @@ function fallbackCopy(text, done){
   try { document.execCommand("copy"); done(); } catch(e) { toast("تعذر النسخ"); }
   document.body.removeChild(ta);
 }
+function bizParams(b){ return b ? {business_name:String(b.business_name || "").slice(0, 90), business_category:b.main_category || "", city:b.city || city, area:areaLabelOf(b)} : {}; }
 
+/* الكارت مش زرار: العنوان لينك بيفتح التفاصيل، والأزرار مستقلة عنه */
 function card(b, i){
-  const areaLabel = (b.area || "").replace(new RegExp("^" + b.city + "\\s*—\\s*"), "").trim();
-  return `<article class="card rise" data-idx="${i}">
+  const area = areaLabelOf(b), tel = telOf(b.phone), wa = waNumber(b.phone);
+  const key = b.city + "~" + stableKey(b);
+  const acts = [];
+  acts.push(`<a class="btn dir" href="${esc(mapsUrl(b))}" target="_blank" rel="noopener" data-act="directions">🧭 الاتجاهات — أروح إزاي؟</a>`);
+  if (b.phone && tel) {
+    acts.push(`<a class="btn call" href="tel:${esc(tel)}" data-act="call">📞 اتصال</a>`);
+    acts.push(`<button type="button" class="btn" data-copy="${esc(tel)}">📋 نسخ</button>`);
+  } else acts.push(`<span class="no-phone">رقم التليفون غير منشور</span>`);
+  if (wa) acts.push(`<a class="btn" href="https://wa.me/${wa}" target="_blank" rel="noopener" data-act="whatsapp">واتساب</a>`);
+  acts.push(`<button type="button" class="btn main" data-details="${i}">التفاصيل</button>`);
+  const open = isOpenNow(b.working_hours) === true;
+  return `<article class="card" data-idx="${i}">
     <div class="card-top">
-      <div class="tile">${icon(b)}</div>
+      <div class="tile" aria-hidden="true">${icon(b)}</div>
       <div>
         <span class="cat-chip">${esc([b.main_category, b.sub_category].filter(Boolean).join(" • "))}</span>
-        <h3>${esc(b.business_name)}</h3>
+        <h3><a class="card-title" href="${esc(shareHash(key))}" data-details="${i}">${esc(b.business_name)}</a></h3>
       </div>
+      <button type="button" class="fav-btn${FAVS.has(key) ? " on" : ""}" data-fav="${esc(key)}" aria-pressed="${FAVS.has(key)}" aria-label="المفضلة" title="المفضلة">${FAVS.has(key) ? "♥" : "♡"}</button>
     </div>
     <div class="badges">
-      ${areaLabel ? `<span class="badge">📍 ${esc(b.city)} • ${esc(areaLabel)}</span>` : `<span class="badge">📍 ${esc(b.city)}</span>`}
-      ${b.phone ? `<span class="badge offer">📞 رقم مباشر</span>` : ""}
-      ${isOpenNow(b.working_hours) === true ? `<span class="badge open">● مفتوح الآن</span>` : ""}
+      <span class="badge">📍 ${esc(b.city)}${area && area !== b.city ? " • " + esc(area) : ""}</span>
+      ${open ? `<span class="badge open">● مفتوح الآن</span>` : ""}
     </div>
+    ${b.address ? `<p class="addr">${esc(b.address)}</p>` : ""}
     ${b.description ? `<div class="desc">${esc(b.description)}</div>` : ""}
     <div class="card-foot">
       ${b.working_hours ? `<div class="hours">⏰ ${esc(b.working_hours)}</div>` : ""}
-      <div class="actions">${actionButtons(b)}</div>
+      <div class="actions">${acts.join("")}</div>
     </div>
   </article>`;
 }
 
-function openModal(b){
+/* ===== التفاصيل ===== */
+let currentModal = null, lastFocus = null;
+function openModal(b, opts){
+  if (!b) return;
+  opts = opts || {};
+  track("view_business", bizParams(b));
+  lastFocus = document.activeElement;
   $("mIcon").textContent = icon(b);
-  $("mName").textContent = b.business_name;
+  $("mName").textContent = b.business_name || "";
   $("mCat").textContent = [b.main_category, b.sub_category].filter(Boolean).join(" • ");
   $("mDesc").textContent = b.description || "";
-  const areaLabel = (b.area || "").replace(new RegExp("^" + b.city + "\\s*—\\s*"), "").trim();
+  const area = areaLabelOf(b), tel = telOf(b.phone), wa = waNumber(b.phone);
   const info = [];
-  info.push(`<div><span class="k">📍 المكان</span><span class="v">${esc([b.city, areaLabel, b.address].filter(Boolean).join(" — "))}</span></div>`);
+  info.push(`<div><span class="k">📍 المكان</span><span class="v">${esc([b.city, area !== b.city ? area : "", b.address].filter(Boolean).join(" — "))}</span></div>`);
   if (b.working_hours) info.push(`<div><span class="k">⏰ مواعيد العمل</span><span class="v">${esc(b.working_hours)}</span></div>`);
-  info.push(`<div><span class="k">📞 التليفون</span><span class="v">${b.phone ? esc(b.phone) : "غير منشور"}</span></div>`);
-  if (b.website) info.push(`<div><span class="k">🌐 الموقع</span><span class="v"><a href="${esc(b.website)}" target="_blank" rel="noopener">زيارة الموقع</a></span></div>`);
-  if (b.social_links) info.push(`<div><span class="k">📱 سوشيال</span><span class="v"><a href="${esc(b.social_links.split(/\s+/)[0])}" target="_blank" rel="noopener">الصفحة الرسمية</a></span></div>`);
+  if (isOpenNow(b.working_hours) === true) info.push(`<div><span class="k">الحالة</span><span class="v"><span class="badge open">● مفتوح الآن</span></span></div>`);
+  info.push(`<div><span class="k">📞 التليفون</span><span class="v" dir="ltr">${b.phone ? esc(b.phone) : "غير منشور"}</span></div>`);
+  const web = safeUrl(b.website), social = safeUrl(String(b.social_links || "").split(/\s+/)[0]);
+  if (web) info.push(`<div><span class="k">🌐 الموقع</span><span class="v"><a href="${esc(web)}" target="_blank" rel="noopener nofollow">زيارة الموقع ↗</a></span></div>`);
+  if (social && social !== web) info.push(`<div><span class="k">📱 سوشيال</span><span class="v"><a href="${esc(social)}" target="_blank" rel="noopener nofollow">الصفحة الرسمية ↗</a></span></div>`);
   $("mInfo").innerHTML = info.join("");
-  const q = encodeURIComponent([b.business_name, b.area, b.city].filter(Boolean).join(" "));
   const acts = [];
-  if (b.phone) acts.push(`<a class="btn call" href="tel:${esc(cleanPhone(b.phone))}">📞 اتصال مباشر</a>`);
-  if (b.phone) acts.push(`<button type="button" class="btn" onclick="copyPhone('${esc(cleanPhone(b.phone))}', event)">📋 نسخ الرقم</button>`);
-  if (isMobile(b.phone)) acts.push(`<a class="btn call" href="https://wa.me/2${esc(cleanPhone(b.phone))}" target="_blank" rel="noopener">واتساب</a>`);
-  acts.push(`<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">الاتجاهات على الخريطة</a>`);
+  acts.push(`<a class="btn dir" href="${esc(mapsUrl(b))}" target="_blank" rel="noopener" data-act="directions">🧭 الاتجاهات — أروح إزاي؟</a>`);
+  if (b.phone && tel) {
+    acts.push(`<a class="btn call" href="tel:${esc(tel)}" data-act="call">📞 اتصال مباشر</a>`);
+    acts.push(`<button type="button" class="btn" data-copy="${esc(tel)}">📋 نسخ الرقم</button>`);
+  }
+  if (wa) acts.push(`<a class="btn" href="https://wa.me/${wa}" target="_blank" rel="noopener" data-act="whatsapp">واتساب</a>`);
+  if (wa) acts.push(`<a class="btn main" href="https://wa.me/${wa}?text=${encodeURIComponent("أنا جاي من yalla — اسأل زوزو، وعايز أطلب/أحجز من " + (b.business_name || "المكان"))}" target="_blank" rel="noopener" data-act="lead">🛎️ اطلب / احجز</a>`);
+  acts.push(`<button type="button" class="btn" id="shareBtn">🔗 شارك</button>`);
   $("mActions").innerHTML = acts.join("");
+  /* المصدر وتاريخ التحقق: اللينك بيتعرض بس لو http/https، والتاريخ بيتعرض نص عادي */
+  const src = safeUrl(b.source_url), mSrc = $("mSrc");
+  mSrc.textContent = "";
+  if (src || b.verification_date) {
+    mSrc.append("مصدر المعلومة: ");
+    if (src) { const a = document.createElement("a"); a.href = src; a.target = "_blank"; a.rel = "noopener nofollow"; a.textContent = "صفحة النشاط المنشورة ↗"; mSrc.append(a); }
+    else mSrc.append("غير مؤكد — راجع المصدر");
+    if (b.verification_date) mSrc.append(" — اتأكدت بتاريخ " + String(b.verification_date));
+    mSrc.hidden = false;
+  } else mSrc.hidden = true;
+  const subj = "تصحيح بيانات: " + (b.business_name || "") + " (" + (b.city || "") + ")";
+  const body = "النشاط: " + (b.business_name || "") + "\nالمدينة: " + (b.city || "") + "\nالرقم الحالي: " + (b.phone || "غير منشور") + "\n\nإيه الغلط أو الناقص؟\n";
+  $("mReport").innerHTML = `في معلومة غلط أو ناقصة؟ <a href="mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">بلّغنا على ${OWNER_EMAIL}</a>`;
+  currentModal = b;
   $("modal").classList.add("open");
+  $("modalClose").focus();
+  exactKey(b).then(id => {
+    if (currentModal !== b) return;
+    b._key = id;
+    if (location.hash !== shareHash(id)) history.replaceState(null, "", location.pathname + location.search + shareHash(id));
+  });
+  $("shareBtn").onclick = async () => {
+    const id = b._key || await exactKey(b);
+    const url = SITE_URL + "/" + shareHash(id);
+    track("share", bizParams(b));
+    const text = (b.business_name || "") + " — " + (b.city || "") + "\nعلى yalla — اسأل زوزو";
+    if (navigator.share) { navigator.share({title:b.business_name, text, url}).catch(() => {}); return; }
+    window.open("https://wa.me/?text=" + encodeURIComponent(text + "\n" + url), "_blank", "noopener");
+  };
 }
-$("modalClose").onclick = () => $("modal").classList.remove("open");
-$("modal").addEventListener("click", e => { if (e.target === $("modal")) $("modal").classList.remove("open"); });
+function closeModal(){
+  if (!$("modal").classList.contains("open")) return;
+  $("modal").classList.remove("open"); currentModal = null;
+  if (/^#n=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+$("modalClose").onclick = closeModal;
+$("modal").addEventListener("click", e => { if (e.target === $("modal")) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
+/* ===== تحميل البيانات من Supabase ===== */
 async function loadAreas(){
   $("areaSel").innerHTML = `<option value="">كل المناطق</option>`;
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/city_areas?city=eq.${encodeURIComponent(city)}&order=n.desc&limit=200`, {headers});
-    let rows = r.ok ? await r.json() : [];
-    if (openNow) rows = rows.filter(b => isOpenNow(b.working_hours) === true);
+    const rows = r.ok ? await r.json() : [];
     const seen = new Set(), opts = [];
     for (const x of rows) {
-      const label = x.area.replace(new RegExp("^" + city + "\\s*—\\s*"), "").trim();
+      const label = (x.area || "").replace(new RegExp("^" + city + "\\s*—\\s*"), "").trim();
       if (!label || label === city || seen.has(x.area)) continue;
       seen.add(x.area);
       opts.push(`<option value="${esc(x.area)}">${esc(label)}</option>`);
@@ -491,24 +732,22 @@ async function loadAreas(){
     $("areaSel").innerHTML = `<option value="">كل المناطق</option>` + opts.join("");
   } catch(e) {}
 }
-
 async function loadCategories(){
+  $("catSel").innerHTML = `<option value="">كل الأنواع</option>`;
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/city_categories?city=eq.${encodeURIComponent(city)}&order=n.desc`, {headers});
-    let rows = r.ok ? await r.json() : [];
-    if (openNow) rows = rows.filter(b => isOpenNow(b.working_hours) === true);
+    const rows = r.ok ? await r.json() : [];
     $("catSel").innerHTML = `<option value="">كل الأنواع</option>` +
       rows.map(x => `<option value="${esc(x.main_category)}">${esc(x.main_category)}</option>`).join("");
   } catch(e) {}
 }
-
 function activeCategory(){ return $("catSel").value || (quick ? QUICK[quick] : ""); }
 
 const PINNED = {
   "مطاعم": [
     { label: "🍔 برجر", kw: ["برجر"] },
     { label: "🌯 شاورما", kw: ["شاورما", "سوري"] },
-    { label: "🍗 فرايد تشيكن", kw: ["فرايد تشيكن", "فراخ مقلية", "بروست"] },
+    { label: "🍗 فراخ مقلية", kw: ["فرايد تشيكن", "فراخ مقلية", "بروست"] },
     { label: "🥩 كبدة", kw: ["كبدة"] },
     { label: "🔥 مشويات", kw: ["مشويات"] },
     { label: "🧆 فول وفلافل", kw: ["فول", "فلافل", "طعمية"] },
@@ -517,13 +756,10 @@ const PINNED = {
     { label: "🍕 بيتزا", kw: ["بيتزا"] }
   ],
   "مقاهي": [
-    { label: "☕ قهوة مختصة", kw: ["قهوة مختصة", "كوفي"] },
-    { label: "🧃 عصائر وجوس", kw: ["عصائر", "عصير", "جوس", "سموثي"] },
-    { label: "🧊 آيس كوفي ومشروبات باردة", kw: ["آيس", "ايس", "ميلك", "بارد"] }
+    { label: "🧃 عصاير", kw: ["عصائر", "عصير", "جوس", "سموثي"] },
+    { label: "☕ قهوة", kw: ["قهوة", "كوفي"] }
   ]
 };
-let subKw = null;
-
 async function loadSubs(){
   const cat = activeCategory(), box = $("subchips");
   sub = ""; subKw = null;
@@ -532,138 +768,176 @@ async function loadSubs(){
   let subs = [];
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/city_subcategories?city=eq.${encodeURIComponent(city)}&main_category=eq.${encodeURIComponent(cat)}&order=n.desc&limit=14`, {headers});
-    let rows = r.ok ? await r.json() : [];
-    if (openNow) rows = rows.filter(b => isOpenNow(b.working_hours) === true);
-    subs = rows.map(x => x.sub_category).filter(s => s && s !== cat &&
-      !pinned.some(p => p.kw.some(k => s.includes(k))));
+    const rows = r.ok ? await r.json() : [];
+    subs = rows.map(x => x.sub_category).filter(s => s && s !== cat && !pinned.some(p => p.kw.some(k => s.includes(k))));
   } catch(e) {}
+  if (cat !== activeCategory()) return;
   if (!pinned.length && subs.length < 2) { box.classList.remove("show"); box.innerHTML = ""; return; }
-  box.innerHTML = `<button type="button" class="schip active" data-sub="">الكل</button>` +
-    pinned.map((p, i) => `<button type="button" class="schip" data-kw="${i}">${esc(p.label)}</button>`).join("") +
-    subs.map(s => `<button type="button" class="schip" data-sub="${esc(s)}">${esc(s)}</button>`).join("");
+  box.innerHTML = `<button type="button" class="schip active" data-sub="" aria-pressed="true">الكل</button>` +
+    pinned.map((p, i) => `<button type="button" class="schip" data-kw="${i}" aria-pressed="false">${esc(p.label)}</button>`).join("") +
+    subs.map(s => `<button type="button" class="schip" data-sub="${esc(s)}" aria-pressed="false">${esc(s)}</button>`).join("");
   box.classList.add("show");
 }
 
-async function load(resetList){
-  if (loading) return; loading = true;
-  $("spin").hidden = false; $("more").hidden = true; $("empty").hidden = true;
-  const q = $("q").value.trim(), area = $("areaSel").value, cat = activeCategory();
+function buildUrl(q){
+  const area = $("areaSel").value, cat = activeCategory();
   const order = sortBy === "phone" ? "phone.desc.nullslast,business_name.asc"
-    : sortBy === "recent" ? "verification_date.desc.nullslast,business_name.asc"
-    : "business_name.asc";
-  let url = `${SUPABASE_URL}/rest/v1/businesses?select=*&city=eq.${encodeURIComponent(city)}&order=${order}&limit=${openNow ? 300 : PAGE}&offset=${openNow ? 0 : offset}`;
+    : sortBy === "recent" ? "verification_date.desc.nullslast,business_name.asc" : "business_name.asc";
+  let url = `${SUPABASE_URL}/rest/v1/businesses?select=*&city=eq.${encodeURIComponent(city)}&order=${order}&limit=${(openNow || favOnly) ? 300 : PAGE}&offset=${(openNow || favOnly) ? 0 : offset}`;
   if (area) url += `&area=eq.${encodeURIComponent(area)}`;
   if (cat) url += `&main_category=eq.${encodeURIComponent(cat)}`;
   if (sub) url += `&sub_category=eq.${encodeURIComponent(sub)}`;
-  if (subKw && subKw.length) {
-    const parts = [];
-    subKw.forEach(k => {
-      const t = encodeURIComponent(`*${k}*`);
-      parts.push(`sub_category.ilike.${t}`, `business_name.ilike.${t}`);
-    });
-    url += `&or=(${parts.join(",")})`;
-  }
   if (phoneOnly) url += `&phone=not.is.null`;
   if (openNow) url += `&working_hours=not.is.null`;
-  if (q) {
-    const term = encodeURIComponent(`*${q}*`);
-    url += `&or=(business_name.ilike.${term},sub_category.ilike.${term},main_category.ilike.${term},area.ilike.${term})`;
+  const groups = [];
+  if (subKw && subKw.length) {
+    const parts = [];
+    subKw.forEach(k => { const t = `*${k}*`; parts.push(`sub_category.ilike.${t}`, `business_name.ilike.${t}`); });
+    groups.push(`or(${parts.join(",")})`);
   }
+  q.split(" ").filter(Boolean).slice(0, 5).forEach(tok => {
+    const core = phoneCore(tok);
+    if (core) { groups.push(`or(phone.ilike.*${core}*)`); return; }
+    const t = `*${likeTerm(tok)}*`;
+    groups.push(`or(business_name.ilike.${t},sub_category.ilike.${t},main_category.ilike.${t},area.ilike.${t},address.ilike.${t})`);
+  });
+  if (groups.length) url += `&and=${encodeURIComponent("(" + groups.join(",") + ")")}`;
+  return url;
+}
+
+async function load(resetList){
+  if (loading && !resetList) return;
+  const my = ++reqSeq; loading = true;
+  $("spin").hidden = false; $("more").hidden = true; $("empty").hidden = true;
+  const q = sanitizeQuery($("q").value);
   try {
-    const r = await fetch(url, {headers: {...headers, Prefer: "count=exact"}});
-    let rows = r.ok ? await r.json() : [];
+    const r = await fetch(buildUrl(q), {headers: {...headers, Prefer: "count=exact"}});
+    if (!r.ok) throw new Error("http " + r.status);
+    let rows = await r.json();
+    if (my !== reqSeq) return;
     if (openNow) rows = rows.filter(b => isOpenNow(b.working_hours) === true);
+    if (favOnly) rows = rows.filter(b => FAVS.has(favKeyOf(b)));
     const cr = r.headers.get("content-range") || "";
-    total = openNow ? rows.length : (cr.includes("/") ? parseInt(cr.split("/")[1], 10) : rows.length);
+    total = (openNow || favOnly) ? rows.length : (cr.includes("/") ? parseInt(cr.split("/")[1], 10) : rows.length);
     if (resetList) { $("grid").innerHTML = ""; currentRows = []; }
     const startIdx = currentRows.length;
     currentRows = currentRows.concat(rows);
     $("grid").insertAdjacentHTML("beforeend", rows.map((b, i) => card(b, startIdx + i)).join(""));
     offset += rows.length;
+    const area = $("areaSel").value;
     const areaLabel = area ? area.replace(new RegExp("^" + city + "\\s*—\\s*"), "").trim() : "";
-    $("resultsTitle").textContent = `${city}${areaLabel ? " — " + areaLabel : ""}`;
+    $("resultsTitle").textContent = q ? `«${q}» في ${city}` : `${city}${areaLabel ? " — " + areaLabel : ""}`;
     $("count").textContent = total ? (openNow ? `${total.toLocaleString("ar-EG")} مفتوح الآن` : `${total.toLocaleString("ar-EG")} نتيجة`) : "";
     $("empty").hidden = total !== 0;
-    $("more").hidden = openNow || offset >= total;
+    $("more").hidden = openNow || favOnly || offset >= total;
   } catch(e) {
+    if (my !== reqSeq) return;
+    if (resetList) { $("grid").innerHTML = ""; currentRows = []; }
+    $("count").textContent = "";
     $("empty").hidden = false;
+  } finally {
+    if (my === reqSeq) { $("spin").hidden = true; loading = false; }
   }
-  $("spin").hidden = true; loading = false;
+  syncClear();
 }
 function reset(){ offset = 0; load(true); }
 
+function anyFilter(){ return !!($("q").value.trim() || $("areaSel").value || $("catSel").value || quick || sub || subKw || phoneOnly || openNow || favOnly); }
+function syncClear(){ $("clearFilters").hidden = !anyFilter(); }
 function renderCities(){
-  $("citySel").innerHTML = CITIES.map(c => `<option${c===city?" selected":""}>${esc(c)}</option>`).join("");
-  $("formCity").innerHTML = CITIES.map(c => `<option>${esc(c)}</option>`).join("");
+  $("citySel").innerHTML = CITIES.map(c => `<option value="${esc(c)}"${c === city ? " selected" : ""}>${esc(c)}</option>`).join("");
+  $("formCity").innerHTML = CITIES.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
 }
-
-function clearQuick(){
-  quick = "";
-  document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+function setCity(c, noReload){
+  if (!CITIES.includes(c)) return;
+  city = c; $("citySel").value = c; $("formCity").value = c;
+  track("select_city", {city:c});
+  if (!noReload) { loadAreas(); loadCategories(); loadSubs(); reset(); }
 }
+function clearQuick(){ quick = ""; document.querySelectorAll(".pill").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); }); }
+/* «امسح الفلاتر»: بيفضل في نفس المدينة وبيحمّل بياناتها من جديد */
 function resetFilters(){
   $("q").value = ""; $("clearQ").style.display = "none";
   $("areaSel").value = ""; $("catSel").value = "";
-  phoneOnly = false; openNow = false;
-  $("phoneToggle").classList.remove("on");
-  $("phoneToggle").setAttribute("aria-pressed", "false");
-  $("openToggle").classList.remove("on");
-  $("openToggle").setAttribute("aria-pressed", "false");
+  phoneOnly = false; openNow = false; favOnly = false;
+  ["phoneToggle", "openToggle", "favToggle"].forEach(id => { $(id).classList.remove("on"); $(id).setAttribute("aria-pressed", "false"); });
+  const sp = new URLSearchParams(location.search);
+  if (sp.has("q")) { sp.delete("q"); const s = sp.toString(); history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash); }
   clearQuick(); loadSubs(); reset();
 }
 
-$("citySel").addEventListener("change", e => {
-  city = e.target.value;
-  $("heroCity").textContent = city;
-  loadAreas(); loadCategories(); loadSubs(); reset();
-});
+/* ===== الأحداث ===== */
+$("citySel").addEventListener("change", e => setCity(e.target.value));
 $("areaSel").addEventListener("change", reset);
 $("catSel").addEventListener("change", () => { clearQuick(); loadSubs(); reset(); });
 let debounce;
+function runSearch(src){
+  const q = sanitizeQuery($("q").value);
+  if (q !== $("q").value.trim()) $("q").value = q;
+  $("clearQ").style.display = $("q").value ? "block" : "none";
+  if (q) track("search", {search_term:q, city, source:src || "typed"});
+  reset();
+}
 $("q").addEventListener("input", () => {
   $("clearQ").style.display = $("q").value ? "block" : "none";
-  clearTimeout(debounce); debounce = setTimeout(reset, 300);
+  clearTimeout(debounce); debounce = setTimeout(() => { offset = 0; load(true); }, 350);
 });
 $("clearQ").onclick = () => { $("q").value = ""; $("clearQ").style.display = "none"; reset(); };
-$("searchGo").onclick = () => { reset(); $("resultsHead").scrollIntoView({behavior:"smooth"}); };
+$("searchForm").addEventListener("submit", e => {
+  e.preventDefault(); clearTimeout(debounce); runSearch("submit");
+  $("resultsHead").scrollIntoView({behavior:"smooth", block:"start"});
+});
 $("more").onclick = () => load(false);
 $("resetBtn").onclick = resetFilters;
-$("grid").addEventListener("click", e => {
-  const el = e.target.closest(".card");
-  if (el) openModal(currentRows[Number(el.dataset.idx)]);
-});
+$("clearFilters").onclick = resetFilters;
+$("toolsBtn").onclick = () => {
+  const on = !$("tools").classList.contains("show");
+  $("tools").classList.toggle("show", on); $("toolsBtn").setAttribute("aria-expanded", String(on));
+};
+/* الأزرار جوه الكارت والتفاصيل مستقلة */
+function onActionClick(e){
+  const f = e.target.closest("[data-fav]");
+  if (f) {
+    const k = f.dataset.fav;
+    if (FAVS.has(k)) FAVS.delete(k); else FAVS.add(k);
+    saveFavs();
+    const on = FAVS.has(k);
+    f.classList.toggle("on", on); f.setAttribute("aria-pressed", String(on)); f.textContent = on ? "♥" : "♡";
+    if (favOnly && !on) reset();
+    return;
+  }
+  const d = e.target.closest("[data-details]");
+  if (d) { e.preventDefault(); openModal(currentRows[Number(d.dataset.details)]); return; }
+  const c = e.target.closest("[data-copy]");
+  if (c) { copyText(c.dataset.copy); return; }
+  const a = e.target.closest("[data-act]");
+  if (a) {
+    const cardEl = a.closest(".card");
+    const b = cardEl ? currentRows[Number(cardEl.dataset.idx)] : currentModal;
+    const p = bizParams(b); p.place = cardEl ? "card" : "details";
+    track(a.dataset.act, p);
+  }
+}
+$("grid").addEventListener("click", onActionClick);
+$("mActions").addEventListener("click", onActionClick);
 document.querySelectorAll(".pill").forEach(b => b.onclick = () => {
   quick = (quick === b.dataset.quick) ? "" : b.dataset.quick;
-  document.querySelectorAll(".pill").forEach(x => x.classList.toggle("active", x.dataset.quick === quick));
+  document.querySelectorAll(".pill").forEach(x => { const on = x.dataset.quick === quick; x.classList.toggle("active", on); x.setAttribute("aria-pressed", String(on)); });
   $("catSel").value = "";
   loadSubs(); reset();
 });
 $("subchips").addEventListener("click", e => {
-  const el = e.target.closest(".schip");
-  if (!el) return;
+  const el = e.target.closest(".schip"); if (!el) return;
   if (el.dataset.kw !== undefined && el.dataset.kw !== "") {
     const pinned = PINNED[activeCategory()] || [];
-    subKw = pinned[Number(el.dataset.kw)]?.kw || null;
-    sub = "";
-  } else {
-    sub = el.dataset.sub || "";
-    subKw = null;
-  }
-  document.querySelectorAll(".schip").forEach(c => c.classList.toggle("active", c === el));
+    subKw = pinned[Number(el.dataset.kw)]?.kw || null; sub = "";
+  } else { sub = el.dataset.sub || ""; subKw = null; }
+  document.querySelectorAll(".schip").forEach(c => { c.classList.toggle("active", c === el); c.setAttribute("aria-pressed", String(c === el)); });
   reset();
 });
-$("phoneToggle").onclick = () => {
-  phoneOnly = !phoneOnly;
-  $("phoneToggle").classList.toggle("on", phoneOnly);
-  $("phoneToggle").setAttribute("aria-pressed", String(phoneOnly));
-  reset();
-};
-$("openToggle").onclick = () => {
-  openNow = !openNow;
-  $("openToggle").classList.toggle("on", openNow);
-  $("openToggle").setAttribute("aria-pressed", String(openNow));
-  reset();
-};
+$("phoneToggle").onclick = () => { phoneOnly = !phoneOnly; $("phoneToggle").classList.toggle("on", phoneOnly); $("phoneToggle").setAttribute("aria-pressed", String(phoneOnly)); reset(); };
+$("openToggle").onclick = () => { openNow = !openNow; $("openToggle").classList.toggle("on", openNow); $("openToggle").setAttribute("aria-pressed", String(openNow)); reset(); };
+$("favToggle").onclick = () => { favOnly = !favOnly; $("favToggle").classList.toggle("on", favOnly); $("favToggle").setAttribute("aria-pressed", String(favOnly)); reset(); };
 $("sortSel").addEventListener("change", e => { sortBy = e.target.value; reset(); });
 $("logoHome").onclick = e => { e.preventDefault(); resetFilters(); window.scrollTo({top:0, behavior:"smooth"}); };
 
@@ -676,34 +950,199 @@ function applyTheme(dark){
 themeBtn.onclick = () => applyTheme(!document.documentElement.classList.contains("dark"));
 try { if (localStorage.getItem("yalla_theme") === "dark") applyTheme(true); } catch(e) {}
 
+/* ===== العروض: بتظهر بس لو في عروض حقيقية متفعّلة في جدول offers — مفيش بوب أب ===== */
 async function loadOffers(){
   try {
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/offers?select=*,businesses(business_name,city,phone)&is_active=eq.true&order=created_at.desc&limit=20`, {headers});
-    let rows = r.ok ? await r.json() : [];
-    if (openNow) rows = rows.filter(b => isOpenNow(b.working_hours) === true);
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/offers?select=*,businesses(business_name,city)&is_active=eq.true&order=created_at.desc&limit=20`, {headers});
+    const rows = r.ok ? await r.json() : [];
     if (!rows.length) return;
-    $("offers").innerHTML = rows.map(o => `<div class="offer">
-      <b>${esc(o.title)}</b>${o.discount_percent ? ` <span class="disc">خصم ${o.discount_percent}%</span>` : ""}
+    /* بانر الرعاية: عرض عنوانه بيبدأ بـ«برعاية:» بيظهر فوق النتائج، ومن غير راعي حقيقي البانر مختفي */
+    const sponsor = rows.find(o => String(o.title || "").trim().startsWith("برعاية:"));
+    if (sponsor) {
+      const b = $("sponsorBanner");
+      b.innerHTML = `<span class="tag">⭐ هذا الأسبوع برعاية</span><span>${esc(sponsor.businesses?.business_name || "")}${sponsor.businesses?.city ? " — " + esc(sponsor.businesses.city) : ""}</span>${Number(sponsor.discount_percent) > 0 ? `<span class="disc">خصم ${esc(Number(sponsor.discount_percent))}%</span>` : ""}`;
+      b.hidden = false;
+    }
+    $("offers").innerHTML = rows.filter(o => o !== sponsor).map(o => `<div class="offer">
+      <b>${esc(o.title)}</b>${Number(o.discount_percent) > 0 ? ` <span class="disc">خصم ${esc(Number(o.discount_percent))}%</span>` : ""}
       <div class="meta">${esc(o.businesses?.business_name || "")}${o.businesses?.city ? " — " + esc(o.businesses.city) : ""}</div>
       ${o.description ? `<div class="meta">${esc(o.description)}</div>` : ""}
     </div>`).join("");
   } catch(e) {}
 }
 
+/* ===== نماذج: خانة مخفية + حد أدنى ثانيتين + نجاح بس بعد تأكيد الحفظ ===== */
+const MIN_FILL_MS = 2000;
+function normPhone(v){
+  let d = toLatinDigits(v).replace(/\D/g, "");
+  if (d.startsWith("0020")) d = "0" + d.slice(4);
+  else if (d.startsWith("20") && d.length >= 11) d = "0" + d.slice(2);
+  else if (d.length === 10 && d[0] === "1") d = "0" + d;
+  return d;
+}
+function postSheet(ep, payload){
+  return fetch(ep, {method:"POST", body:new URLSearchParams(payload), redirect:"follow"})
+    .then(r => { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+    .then(j => { if (!j || j.ok !== true) throw new Error((j && j.error) || "rejected"); return true; });
+}
+let bizStartedAt = 0, leadStartedAt = 0;
+$("addForm").addEventListener("focusin", () => { if (!bizStartedAt) bizStartedAt = Date.now(); });
+$("leadForm").addEventListener("focusin", () => { if (!leadStartedAt) leadStartedAt = Date.now(); });
+
 $("addForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const data = Object.fromEntries(new FormData(e.target).entries());
-  Object.keys(data).forEach(k => { if (!data[k].trim()) delete data[k]; });
-  const r = await fetch(`${SUPABASE_URL}/rest/v1/submissions`, {
-    method: "POST",
-    headers: {...headers, "Content-Type": "application/json", Prefer: "return=minimal"},
-    body: JSON.stringify(data)
-  });
-  if (r.ok) { e.target.reset(); $("addOk").style.display = "block"; toast("وصلنا طلبك، هنراجعه وننشر محلك قريب"); }
-  else toast("حصلت مشكلة في الإرسال، جرّب تاني");
+  const f = e.target, err = $("bizErr"); err.textContent = "";
+  const data = Object.fromEntries(new FormData(f).entries());
+  const hp = data.website_hp; delete data.website_hp;
+  Object.keys(data).forEach(k => { data[k] = String(data[k]).trim(); if (!data[k]) delete data[k]; });
+  data.phone = normPhone(data.phone || "");
+  if ((data.business_name || "").length < 2) { err.textContent = "اكتب اسم النشاط."; return; }
+  if ((data.address || "").length < 5) { err.textContent = "اكتب العنوان بالتفصيل علشان الناس توصلك."; return; }
+  if (!/^(01[0125]\d{8}|0[2-9]\d{7,8}|19\d{3})$/.test(data.phone)) { err.textContent = "اكتب رقم صحيح: موبايل 11 رقم (010/011/012/015) أو أرضي بكود المحافظة أو خط مختصر."; return; }
+  if (!$("bizOk").checked) { err.textContent = "أكّد إنك صاحب النشاط أو مفوَّض منه."; return; }
+  if (hp || !bizStartedAt || Date.now() - bizStartedAt < MIN_FILL_MS) { err.textContent = "حصلت مشكلة في الإرسال — جرّب تاني."; track("add_business_blocked", {}); return; }
+  const C = window.YALLA_CONFIG || {}, ep = C.bizEndpoint || C.leadEndpoint;
+  const done = how => {
+    track("add_business_submit", {category:data.main_category || "", city:data.city || "", via:how});
+    f.reset(); bizStartedAt = 0; f.hidden = how !== "email";
+    $("addOk").textContent = how === "email"
+      ? "فتحنالك إيميل جاهز بالبيانات على " + OWNER_EMAIL + " — دوس «إرسال» من برنامج الإيميل علشان الطلب يوصلنا. الطلب لسه ما اتحفظش عندنا."
+      : "وصلنا نشاطك ✅ هنراجع البيانات، ولما تتأكد هتنزل في الدليل.";
+    $("addOk").hidden = false;
+  };
+  const btn = $("bizSub"); btn.disabled = true; btn.textContent = "بيتبعت...";
+  try {
+    if (ep) {
+      await postSheet(ep, {type:"biz", name:data.business_name, category:data.main_category || "", city:data.city || "", address:data.address,
+        phone:data.phone, hours:data.working_hours || "", desc:[data.description, data.sub_category, data.area, data.offer_text].filter(Boolean).join(" | "),
+        page:location.href.split("#")[0].split("?")[0], ua:navigator.userAgent.slice(0, 160), hp:"", t:String(Date.now() - bizStartedAt)});
+      done("sheet");
+    } else if (C.bizSupabase) {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/submissions`, {method:"POST",
+        headers:{...headers, "Content-Type":"application/json", Prefer:"return=minimal"}, body:JSON.stringify(data)});
+      if (!r.ok) throw new Error("http " + r.status);
+      done("supabase");
+    } else {
+      const lines = ["اسم النشاط: " + data.business_name, "المدينة: " + (data.city || "-"), "القسم: " + (data.main_category || "-"),
+        "النشاط بالتفصيل: " + (data.sub_category || "-"), "العنوان: " + data.address, "المنطقة: " + (data.area || "-"),
+        "التليفون: " + data.phone, "المواعيد: " + (data.working_hours || "-"), "العرض: " + (data.offer_text || "-"), "النبذة: " + (data.description || "-")];
+      location.href = "mailto:" + OWNER_EMAIL + "?subject=" + encodeURIComponent("نشاط جديد على yalla: " + data.business_name) + "&body=" + encodeURIComponent(lines.join("\n"));
+      done("email");
+    }
+  } catch(ex) {
+    err.textContent = "حصلت مشكلة في الإرسال — جرّب تاني، أو ابعتلنا على " + OWNER_EMAIL;
+    track("add_business_error", {});
+  } finally { btn.disabled = false; btn.textContent = "ابعت النشاط للمراجعة"; }
 });
 
-renderCities(); loadAreas(); loadCategories(); reset(); loadOffers();
+/* نموذج الأرقام: مستخبي لحد ما يتحط لينك الشيت في YALLA_CONFIG.leadEndpoint */
+if ((window.YALLA_CONFIG || {}).leadEndpoint) $("leadForm").hidden = false;
+$("leadForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = $("leadErr"); err.textContent = "";
+  const phone = normPhone($("leadPhone").value);
+  if (!/^01[0125]\d{8}$/.test(phone)) { err.textContent = "اكتب رقم موبايل مصري صحيح (11 رقم بيبدأ بـ 010 أو 011 أو 012 أو 015)."; return; }
+  if (!$("leadOk").checked) { err.textContent = "لازم توافق على استلام العروض علشان نقدر نبعتلك."; return; }
+  if ($("leadWeb").value || !leadStartedAt || Date.now() - leadStartedAt < MIN_FILL_MS) { err.textContent = "حصلت مشكلة في الإرسال — جرّب تاني."; track("lead_blocked", {}); return; }
+  const ep = (window.YALLA_CONFIG || {}).leadEndpoint;
+  if (!ep) { err.textContent = "التسجيل مش متاح دلوقتي."; return; }
+  const btn = $("leadSub"); btn.disabled = true; btn.textContent = "بيتبعت...";
+  try {
+    await postSheet(ep, {phone, name:$("leadName").value.trim(), city, page:location.href.split("#")[0].split("?")[0], ua:navigator.userAgent.slice(0, 160), hp:"", t:String(Date.now() - leadStartedAt)});
+    track("generate_lead", {city});
+    $("leadForm").hidden = true;
+    $("leadDone").textContent = "تمام، رقمك اتسجّل! أول ما ينزل عرض حقيقي في " + city + " هيوصلك على واتساب.";
+    $("leadDone").hidden = false;
+  } catch(ex) { err.textContent = "حصلت مشكلة في الإرسال — جرّب تاني."; track("lead_error", {}); }
+  finally { btn.disabled = false; btn.textContent = "ابعتلي العروض"; }
+});
+
+/* ===== البحث الصوتي «كلم زوزو» — الزرار بيختفي بهدوء لو المتصفح مش داعمه ===== */
+(function(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn = $("micBtn"), hint = $("voiceHint"), input = $("q");
+  if (!SR || !btn) return;
+  btn.classList.add("ok");
+  let rec = null, listening = false;
+  const stopUi = () => { listening = false; btn.classList.remove("on"); btn.setAttribute("aria-pressed", "false"); };
+  btn.addEventListener("click", () => {
+    if (listening && rec) { rec.stop(); return; }
+    try { rec = new SR(); rec.lang = "ar-EG"; rec.interimResults = true; rec.maxAlternatives = 1; rec.continuous = false; }
+    catch(e) { btn.classList.remove("ok"); return; }
+    let finalText = "";
+    rec.onstart = () => { listening = true; btn.classList.add("on"); btn.setAttribute("aria-pressed", "true"); hint.textContent = "🎙️ زوزو سامعك… قول بتدور على إيه"; };
+    rec.onresult = ev => {
+      let interim = ""; finalText = "";
+      for (let i = 0; i < ev.results.length; i++) { const r = ev.results[i]; if (r.isFinal) finalText += r[0].transcript; else interim += r[0].transcript; }
+      input.value = sanitizeQuery(finalText || interim);
+    };
+    rec.onerror = ev => {
+      stopUi();
+      const e = ev && ev.error;
+      if (e === "not-allowed" || e === "service-not-allowed") hint.textContent = "المايك مقفول — اسمح للموقع يستخدمه من إعدادات المتصفح.";
+      else if (e === "no-speech") hint.textContent = "مسمعتش حاجة — دوس على المايك واتكلم تاني.";
+      else hint.textContent = "";
+    };
+    rec.onend = () => {
+      stopUi();
+      const q = sanitizeQuery(finalText || input.value);
+      if (q) { hint.textContent = ""; input.value = q; runSearch("voice"); }
+    };
+    try { rec.start(); } catch(e) { stopUi(); }
+  });
+})();
+
+/* ===== شريط الموافقة: بيظهر بس لو في أداة تتبع متفعّلة في YALLA_CONFIG ===== */
+(function(){
+  const bar = $("consentBar");
+  let c = null; try { c = localStorage.getItem("yalla_consent"); } catch(e) {}
+  if (window.YALLA_HAS_TRACKERS && !c) setTimeout(() => bar.classList.add("show"), 800);
+  function decide(v){ try { localStorage.setItem("yalla_consent", v); } catch(e) {} bar.classList.remove("show"); if (v === "yes") window.yallaLoadTrackers(); }
+  $("consentYes").onclick = () => decide("yes");
+  $("consentNo").onclick = () => decide("no");
+})();
+
+/* ===== لينكات النشاط #n=المدينة~المعرّف (الجديدة والقديمة) ===== */
+function safeHash(){ try { return decodeURIComponent(location.hash); } catch(e) { return ""; } }
+function parseDeepLink(){
+  const m = /^#n=(.+)~([a-z0-9-]{1,16})$/.exec(safeHash());
+  return (m && CITIES.includes(m[1])) ? {city:m[1], key:m[2]} : null;
+}
+async function openDeepLink(link){
+  try {
+    let id = LEGACY_ALIASES[link.city + "~" + link.key] || null;
+    if (!id) { const ck = await cityKeys(link.city); id = ck.byKey[link.key] || null; }
+    if (!id && /^\d+$/.test(link.key)) {
+      /* أقدم صيغة: ترتيب النشاط جوه المدينة */
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/businesses?select=id&city=eq.${encodeURIComponent(link.city)}&order=id.asc&limit=1&offset=${Number(link.key)}`, {headers});
+      const j = r.ok ? await r.json() : []; id = j[0] ? j[0].id : null;
+    }
+    if (!id) { toast("اللينك ده مش لاقيين نشاطه — بس تقدر تدوّر عادي."); return; }
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/businesses?select=*&id=eq.${encodeURIComponent(id)}`, {headers});
+    const rows = r.ok ? await r.json() : [];
+    if (rows[0]) openModal(rows[0]); else toast("اللينك ده مش لاقيين نشاطه — بس تقدر تدوّر عادي.");
+  } catch(e) { toast("مقدرناش نفتح النشاط دلوقتي — جرّب تاني."); }
+}
+window.addEventListener("hashchange", () => {
+  const link = parseDeepLink();
+  if (!link) return;
+  if (currentModal && currentModal._key === link.city + "~" + link.key) return;
+  if (link.city !== city) setCity(link.city);
+  openDeepLink(link);
+});
+
+/* ===== البداية: ?city= و ?q= و #n= ===== */
+(function init(){
+  const sp = new URLSearchParams(location.search);
+  const link = parseDeepLink();
+  const pc = sp.get("city");
+  if (link) city = link.city; else if (pc && CITIES.includes(pc)) city = pc;
+  renderCities();
+  const q0 = sanitizeQuery(sp.get("q") || "");
+  if (q0) { $("q").value = q0; $("clearQ").style.display = "block"; track("search", {search_term:q0, city, source:"url"}); }
+  loadAreas(); loadCategories(); reset(); loadOffers();
+  if (link) openDeepLink(link);
+})();
 </script>
 </body>
 </html>
