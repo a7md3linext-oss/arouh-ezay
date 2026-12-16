@@ -954,14 +954,17 @@ try { if (localStorage.getItem("yalla_theme") === "dark") applyTheme(true); } ca
 /* ===== العروض: بتظهر بس لو في عروض حقيقية متفعّلة في جدول offers — مفيش بوب أب ===== */
 async function loadOffers(){
   try {
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/offers?select=*,businesses(business_name,city)&is_active=eq.true&order=created_at.desc&limit=20`, {headers});
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/offers?select=*,businesses(business_name,city,phone)&is_active=eq.true&order=created_at.desc&limit=20`, {headers});
     const rows = r.ok ? await r.json() : [];
     if (!rows.length) return;
     /* بانر الرعاية: عرض عنوانه بيبدأ بـ«برعاية:» بيظهر فوق النتائج، ومن غير راعي حقيقي البانر مختفي */
     const sponsor = rows.find(o => String(o.title || "").trim().startsWith("برعاية:"));
     if (sponsor) {
       const b = $("sponsorBanner");
-      b.innerHTML = `<span class="tag">⭐ هذا الأسبوع برعاية</span><span>${esc(sponsor.businesses?.business_name || "")}${sponsor.businesses?.city ? " — " + esc(sponsor.businesses.city) : ""}</span>${Number(sponsor.discount_percent) > 0 ? `<span class="disc">خصم ${esc(Number(sponsor.discount_percent))}%</span>` : ""}`;
+      const rawOffer = String(sponsor.description || sponsor.title || "").trim().replace(/^برعاية:\s*/, "");
+      const offerText = /خصم|%|٪/.test(rawOffer) ? rawOffer : "";
+      const wa = waNumber(sponsor.businesses?.phone);
+      b.innerHTML = `<span class="tag">⭐ هذا الأسبوع برعاية</span><span>${esc(sponsor.businesses?.business_name || "")}${sponsor.businesses?.city ? " — " + esc(sponsor.businesses.city) : ""}</span>${offerText ? `<span class="disc">${esc(offerText)}</span>` : (Number(sponsor.discount_percent) > 0 ? `<span class="disc">خصم ${esc(Number(sponsor.discount_percent))}%</span>` : "")}${wa ? `<a class="disc" href="https://wa.me/${wa}?text=${encodeURIComponent("أنا جاي من yalla — اسأل زوزو، وعايز أطلب/أحجز من " + (sponsor.businesses?.business_name || "المكان"))}" target="_blank" rel="noopener" data-act="lead">🛎️ اطلب / احجز</a>` : ""}`;
       b.hidden = false;
     }
     $("offers").innerHTML = rows.filter(o => o !== sponsor).map(o => `<div class="offer">
