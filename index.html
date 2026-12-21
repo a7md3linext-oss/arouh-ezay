@@ -208,8 +208,11 @@ header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:
 .sort-box select{border:0;background:transparent;font-family:inherit;font-weight:800;color:var(--ink);outline:none}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px;padding-bottom:6px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);min-width:0}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);min-width:0}
 .card:hover{border-color:#CBD5E1}
+.card.has-offer{padding-top:36px;border-color:#FDBA74}
+.offer-badge{position:absolute;top:0;inset-inline-start:0;z-index:2;background:linear-gradient(160deg,#F59E0B,#EA580C);color:#fff;font-size:.78rem;font-weight:900;padding:5px 14px 5px 10px;border-radius:12px 0 12px 0;box-shadow:0 3px 8px rgba(234,88,12,.35)}
+.offer-line{font-weight:900;color:#C2410C;font-size:.92rem}
 .card-top{display:flex;align-items:flex-start;gap:10px;min-width:0}
 .sponsor{position:relative;background:#FFFFFF;color:#1E293B;border-radius:16px;padding:14px 16px 16px;margin:26px 10px;text-align:center;box-shadow:0 0 4px rgba(56,189,248,.55),0 0 12px rgba(56,189,248,.35),0 0 22px rgba(2,132,199,.20),inset 0 0 8px rgba(56,189,248,.18);border:2px solid #7DD3FC;outline:1px solid #BAE6FD;outline-offset:-7px}
 .sponsor .spon-tag{position:absolute;top:10px;inset-inline-start:12px;display:inline-flex;align-items:center;gap:6px;background:transparent;color:#0284C7;border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:800}
@@ -617,6 +620,7 @@ function fallbackCopy(text, done){
 }
 function bizParams(b){ return b ? {business_name:String(b.business_name || "").slice(0, 90), business_category:b.main_category || "", city:b.city || city, area:areaLabelOf(b)} : {}; }
 
+const OFFER_BY_BIZ = new Map(); /* business_id -> عرض متفعّل: بادج جانبي + أولوية في البحث */
 /* الكارت مش زرار: العنوان لينك بيفتح التفاصيل، والأزرار مستقلة عنه */
 function card(b, i){
   const area = areaLabelOf(b), tel = telOf(b.phone), wa = waNumber(b.phone);
@@ -630,7 +634,10 @@ function card(b, i){
   if (wa) acts.push(`<a class="btn" href="https://wa.me/${wa}" target="_blank" rel="noopener" data-act="whatsapp">واتساب</a>`);
   acts.push(`<button type="button" class="btn main" data-details="${i}">التفاصيل</button>`);
   const open = isOpenNow(b.working_hours) === true;
-  return `<article class="card" data-idx="${i}">
+  const offer = OFFER_BY_BIZ.get(b.id);
+  const offerBadge = offer ? `<span class="offer-badge">🎁 ${Number(offer.discount_percent) > 0 ? "خصم " + esc(Number(offer.discount_percent)) + "%" : "عرض مميز"}</span>` : "";
+  const offerLine = offer && offer.description ? `<div class="offer-line">🎁 ${esc(String(offer.description).split(/\s+للي\s+/)[0])}</div>` : "";
+  return `<article class="card${offer ? " has-offer" : ""}" data-idx="${i}">${offerBadge}
     <div class="card-top">
       <div class="tile" aria-hidden="true">${icon(b)}</div>
       <div>
@@ -644,6 +651,7 @@ function card(b, i){
       ${open ? `<span class="badge open">● مفتوح الآن</span>` : ""}
     </div>
     ${b.address ? `<p class="addr">${esc(b.address)}</p>` : ""}
+    ${offerLine}
     ${b.description ? `<div class="desc">${esc(b.description)}</div>` : ""}
     <div class="card-foot">
       ${b.working_hours ? `<div class="hours">⏰ ${esc(b.working_hours)}</div>` : ""}
@@ -812,6 +820,37 @@ function buildUrl(q){
   return url;
 }
 
+
+/* أولوية العرض: النشاط اللي عنده عرض متفعّل يطلع أول نتائج البحث المطابقة */
+function offerMatches(b, q){
+  const area = $("areaSel").value, cat = activeCategory();
+  if (area && b.area !== area) return false;
+  if (cat && b.main_category !== cat) return false;
+  if (sub && b.sub_category !== sub) return false;
+  if (subKw && subKw.length && !subKw.some(k => String(b.sub_category||"").includes(k) || String(b.business_name||"").includes(k))) return false;
+  if (phoneOnly && !b.phone) return false;
+  if (openNow && isOpenNow(b.working_hours) !== true) return false;
+  if (favOnly && !FAVS.has(favKeyOf(b))) return false;
+  return q.split(" ").filter(Boolean).every(tok => {
+    const core = phoneCore(tok);
+    if (core) return String(b.phone||"").includes(core);
+    const hay = [b.business_name,b.sub_category,b.main_category,b.area,b.address].join(" ");
+    return hay.includes(tok);
+  });
+}
+async function fetchOfferBoost(q){
+  if (!OFFER_BY_BIZ.size) return [];
+  try {
+    const ids = [...OFFER_BY_BIZ.keys()].join(",");
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/businesses?select=*&id=in.(${ids})&city=eq.${encodeURIComponent(city)}`, {headers});
+    if (!r.ok) return [];
+    return (await r.json()).filter(b => offerMatches(b, q));
+  } catch(e) { return []; }
+}
+function rerenderGrid(){
+  $("grid").innerHTML = currentRows.map((b, i) => card(b, i)).join("");
+}
+
 async function load(resetList){
   if (loading && !resetList) return;
   const my = ++reqSeq; loading = true;
@@ -826,7 +865,15 @@ async function load(resetList){
     if (favOnly) rows = rows.filter(b => FAVS.has(favKeyOf(b)));
     const cr = r.headers.get("content-range") || "";
     total = (openNow || favOnly) ? rows.length : (cr.includes("/") ? parseInt(cr.split("/")[1], 10) : rows.length);
-    if (resetList) { $("grid").innerHTML = ""; currentRows = []; }
+    if (resetList) {
+      const boost = await fetchOfferBoost(q);
+      if (my !== reqSeq) return;
+      const boostIds = new Set(boost.map(b => b.id));
+      rows = boost.concat(rows.filter(b => !boostIds.has(b.id)));
+      $("grid").innerHTML = ""; currentRows = [];
+    } else {
+      rows = rows.slice().sort((a, b) => (OFFER_BY_BIZ.has(b.id) ? 1 : 0) - (OFFER_BY_BIZ.has(a.id) ? 1 : 0));
+    }
     const startIdx = currentRows.length;
     currentRows = currentRows.concat(rows);
     $("grid").insertAdjacentHTML("beforeend", rows.map((b, i) => card(b, startIdx + i)).join(""));
@@ -962,6 +1009,13 @@ async function loadOffers(){
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/offers?select=*,businesses(business_name,city,phone)&is_active=eq.true&order=created_at.desc&limit=20`, {headers});
     const rows = r.ok ? await r.json() : [];
+    rows.forEach(o => { if (o.business_id) OFFER_BY_BIZ.set(o.business_id, o); });
+    if (rows.length && currentRows.length) {
+      const boost = await fetchOfferBoost(sanitizeQuery($("q").value));
+      const boostIds = new Set(boost.map(b => b.id));
+      currentRows = boost.concat(currentRows.filter(b => !boostIds.has(b.id)));
+      rerenderGrid();
+    }
     if (!rows.length) return;
     /* بانر الرعاية: عرض عنوانه بيبدأ بـ«برعاية:» بيظهر فوق النتائج، ومن غير راعي حقيقي البانر مختفي */
     const sponsor = rows.find(o => String(o.title || "").trim().startsWith("برعاية:"));
