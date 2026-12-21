@@ -275,9 +275,10 @@ footer p{color:var(--muted);font-size:.88rem;line-height:1.9;margin:6px 0 0}
 footer a{color:var(--tint-ink);font-weight:700}
 
 /* التفاصيل */
-.modal{position:fixed;inset:0;z-index:50;display:none;padding:12px;background:rgba(15,23,42,.6);overflow-y:auto}
+.modal{position:fixed;inset:0;z-index:50;display:none;padding:0;background:var(--surface);overflow-y:auto}
 .modal.open{display:block}
-.modal-box{background:var(--surface);color:var(--ink);width:100%;max-width:560px;margin:24px auto;max-height:calc(100dvh - 48px);overflow-y:auto;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.modal-box{background:var(--surface);color:var(--ink);width:100%;max-width:560px;margin:0 auto;min-height:100dvh}
+@media(min-width:641px){.modal{padding:12px;background:rgba(15,23,42,.6)}.modal-box{margin:24px auto;min-height:0;max-height:calc(100dvh - 48px);overflow-y:auto;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow)}}
 .modal-head{background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line);padding:18px;position:relative}
 .modal-close{position:absolute;top:12px;inset-inline-end:12px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--muted);font-size:1rem}
 .modal-head h3{margin:6px 0 2px;font-size:1.25rem;font-weight:800;line-height:1.45;padding-inline-end:40px}
