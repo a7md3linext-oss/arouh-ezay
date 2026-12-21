@@ -684,7 +684,9 @@ function openModal(b, opts){
   $("mReport").innerHTML = `في معلومة غلط أو ناقصة؟ <a href="mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}">بلّغنا على ${OWNER_EMAIL}</a>`;
   currentModal = b;
   $("modal").classList.add("open");
-  $("modalClose").focus();
+  $("modal").scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  try { $("modalClose").focus({preventScroll:true}); } catch(e) {}
   exactKey(b).then(id => {
     if (currentModal !== b) return;
     b._key = id;
@@ -702,6 +704,7 @@ function openModal(b, opts){
 function closeModal(){
   if (!$("modal").classList.contains("open")) return;
   $("modal").classList.remove("open"); currentModal = null;
+  document.body.style.overflow = "";
   if (/^#n=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
   if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
