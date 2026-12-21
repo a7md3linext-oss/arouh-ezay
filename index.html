@@ -230,10 +230,11 @@ header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:
 .badge.open{background:var(--open-bg);color:var(--open-ink)}
 .addr{color:var(--muted);font-size:.86rem;line-height:1.6;margin:0;overflow-wrap:anywhere}
 .card-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
-.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .btn{display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;text-decoration:none;border-radius:10px;padding:8px 4px;font-weight:700;font-size:.8rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .btn:hover{border-color:var(--brand);color:var(--brand-hover)}
-.btn.dir{grid-column:1/-1;font-weight:800;background:var(--brand);border-color:var(--brand);color:#fff;font-size:.95rem;padding:10px}
+.btn.dir{font-weight:800;background:var(--brand);border-color:var(--brand);color:#fff}
+.modal-actions .btn.dir{grid-column:1/-1;font-size:.95rem;padding:10px}
 .btn.dir:hover{background:var(--brand-hover);border-color:var(--brand-hover);color:#fff}
 .btn.call{background:var(--surface);border-color:var(--call);color:var(--call-hover)}
 .btn.call:hover{background:var(--open-bg);border-color:var(--call-hover);color:var(--call-hover)}
@@ -609,9 +610,9 @@ function card(b, i){
   const area = areaLabelOf(b), tel = telOf(b.phone), wa = waNumber(b.phone);
   const key = b.city + "~" + stableKey(b);
   const acts = [];
-  acts.push(`<a class="btn dir" href="${esc(mapsUrl(b))}" target="_blank" rel="noopener" data-act="directions">الاتجاهات — أروح إزاي؟</a>`);
   if (b.phone && tel) acts.push(`<a class="btn call" href="tel:${esc(tel)}" data-act="call">اتصال</a>`);
-  else acts.push(`<span class="no-phone">رقم التليفون غير منشور</span>`);
+  else acts.push(`<span class="no-phone">رقم غير منشور</span>`);
+  acts.push(`<a class="btn dir" href="${esc(mapsUrl(b))}" target="_blank" rel="noopener" data-act="directions">الاتجاهات</a>`);
   acts.push(`<button type="button" class="btn" data-details="${i}">التفاصيل</button>`);
   const open = isOpenNow(b.working_hours) === true;
   const offer = OFFER_BY_BIZ.get(b.id);
