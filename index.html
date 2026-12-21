@@ -210,10 +210,9 @@ header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px;padding-bottom:6px}
 .card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);min-width:0}
 .card:hover{border-color:#CBD5E1}
-.card.has-offer{border-color:#FDBA74}
-.offer-badge,.offer-line{display:none!important} /* مخفي لحد اعتماد عينة التصميم */
-.offer-badge{position:absolute;top:0;inset-inline-start:0;z-index:2;background:linear-gradient(160deg,#F59E0B,#EA580C);color:#fff;font-size:.78rem;font-weight:900;padding:5px 14px 5px 10px;border-radius:12px 0 12px 0;box-shadow:0 3px 8px rgba(234,88,12,.35)}
-.offer-line{font-weight:900;color:#C2410C;font-size:.92rem}
+.card.has-offer{border-inline-start:2px solid #86EFAC;box-shadow:2px 0 8px rgba(134,239,172,.35),var(--shadow)}
+.badge.offer{background:#F0FDF4;color:#16A34A;font-weight:800}
+.offer-line{font-weight:800;color:#16A34A;font-size:.88rem}
 .card-top{display:flex;align-items:flex-start;gap:10px;min-width:0}
 .sponsor{position:relative;background:#FFFFFF;color:#1E293B;border-radius:16px;padding:14px 16px 16px;margin:26px 10px;text-align:center;box-shadow:0 0 4px rgba(56,189,248,.55),0 0 12px rgba(56,189,248,.35),0 0 22px rgba(2,132,199,.20),inset 0 0 8px rgba(56,189,248,.18);border:2px solid #7DD3FC;outline:1px solid #BAE6FD;outline-offset:-7px}
 .sponsor .spon-tag{position:absolute;top:10px;inset-inline-start:12px;display:inline-flex;align-items:center;gap:6px;background:transparent;color:#0284C7;border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:800}
@@ -636,9 +635,9 @@ function card(b, i){
   acts.push(`<button type="button" class="btn main" data-details="${i}">التفاصيل</button>`);
   const open = isOpenNow(b.working_hours) === true;
   const offer = OFFER_BY_BIZ.get(b.id);
-  const offerBadge = offer ? `<span class="offer-badge">🎁 ${Number(offer.discount_percent) > 0 ? "خصم " + esc(Number(offer.discount_percent)) + "%" : "عرض مميز"}</span>` : "";
-  const offerLine = offer && offer.description ? `<div class="offer-line">🎁 ${esc(String(offer.description).split(/\s+للي\s+/)[0])}</div>` : "";
-  return `<article class="card${offer ? " has-offer" : ""}" data-idx="${i}">${offerBadge}
+  const offerBadge = offer ? `<span class="badge offer">٪ ${Number(offer.discount_percent) > 0 ? "خصم " + esc(Number(offer.discount_percent)) + "%" : "عرض مميز"}</span>` : "";
+  const offerLine = offer && offer.description ? `<div class="offer-line">${esc(String(offer.description).split(/\s+للي\s+/)[0])}</div>` : "";
+  return `<article class="card${offer ? " has-offer" : ""}" data-idx="${i}">
     <div class="card-top">
       <div class="tile" aria-hidden="true">${icon(b)}</div>
       <div>
@@ -648,6 +647,7 @@ function card(b, i){
       <button type="button" class="fav-btn${FAVS.has(key) ? " on" : ""}" data-fav="${esc(key)}" aria-pressed="${FAVS.has(key)}" aria-label="المفضلة" title="المفضلة">${FAVS.has(key) ? "♥" : "♡"}</button>
     </div>
     <div class="badges">
+      ${offerBadge}
       <span class="badge">📍 ${esc(b.city)}${area && area !== b.city ? " • " + esc(area) : ""}</span>
       ${open ? `<span class="badge open">● مفتوح الآن</span>` : ""}
     </div>
