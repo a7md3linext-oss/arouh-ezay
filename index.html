@@ -210,7 +210,8 @@ header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px;padding-bottom:6px}
 .card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);min-width:0}
 .card:hover{border-color:#CBD5E1}
-.card.has-offer{padding-top:36px;border-color:#FDBA74}
+.card.has-offer{border-color:#FDBA74}
+.offer-badge,.offer-line{display:none!important} /* مخفي لحد اعتماد عينة التصميم */
 .offer-badge{position:absolute;top:0;inset-inline-start:0;z-index:2;background:linear-gradient(160deg,#F59E0B,#EA580C);color:#fff;font-size:.78rem;font-weight:900;padding:5px 14px 5px 10px;border-radius:12px 0 12px 0;box-shadow:0 3px 8px rgba(234,88,12,.35)}
 .offer-line{font-weight:900;color:#C2410C;font-size:.92rem}
 .card-top{display:flex;align-items:flex-start;gap:10px;min-width:0}
